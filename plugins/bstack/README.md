@@ -1,0 +1,56 @@
+# bstack
+
+Bruce's engineering workflow for Codex and Claude Code. It is [pstack](https://github.com/cursor/plugins/tree/main/pstack) by Lauren Tan, trimmed to the parts Bruce uses, with a few pieces from c-stack and a project memory that pstack does not have.
+
+## Skills
+
+Invoke a skill by name: `$bstack:<name>` in Codex, `/bstack:<name>` in Claude Code.
+
+| Skill | Use it for |
+| --- | --- |
+| `mode` | Any substantive task. It restates the goal, picks a playbook, delegates, verifies and reports. |
+| `review` | Adversarial review of a diff, branch, range, PR or design. Findings count only when a run proves them. |
+| `comment-review` | Cutting comments to the ones that still constrain the code |
+| `test-review` | Cutting tests that do not protect behavior, and finding behavior nothing tests |
+| `architect` | Types, signatures and module shape before code |
+| `how` | How a subsystem works, and where code should live |
+| `teach` | An explanation at your pace, with a small diagram when a picture is faster |
+| `setup-bstack` | Once per project. Writes `.agents/bstack/project.md`. |
+| `mem-setup` | Once per project. Creates or imports `.agents/memory/`. |
+| `mem-update` | Folding inbox notes and repository changes into memory. Also picked when you ask to remember something. |
+| `typescript-best-practices` | Picked automatically for `.ts` and `.tsx` work |
+
+`mode` routes to eight playbooks in `skills/mode/playbooks/`: Feature, Bug fix, Investigation, Refactoring, Multi-phase plan, Opening a PR, Babysit and Authoring a skill. Sixteen `principle-*` skills hold the practices the playbooks apply. They are hidden from the skill list and read by path.
+
+## Start in a project
+
+1. Make sure the instructions name a model per role. Codex reads `AGENTS.md`, and Claude Code reads `CLAUDE.md`. The roles are implementation, read-heavy exploration, primary review, second-opinion review and architecture. A role with no model runs on the chat's model.
+2. Run `$bstack:setup-bstack`. It writes `.agents/bstack/project.md`, which points at what the project already owns: its checks as a verification map, review angles or a project review skill, delivery limits, the PR template and where run records go.
+3. Run `$bstack:mem-setup`. It shows a plan, then creates `.agents/memory/` or imports an existing memory without renumbering.
+
+## Memory
+
+```text
+.agents/memory/
+  MEMORY.md     read order and the last update line
+  state.md      where the project is now
+  decisions.md  D-numbered decisions
+  lessons.md    L-numbered lessons
+  topics/       one file per subsystem
+  inbox/        notes waiting to be folded in
+  archive/      superseded and expired entries
+```
+
+A task reads `MEMORY.md`, `state.md` and the relevant inbox notes at the start. When it produces a decision, a correction from you or a change of state, it writes one note to `inbox/`. `$bstack:mem-update` folds the notes in. Its scripts refuse to write when someone else edited memory mid-run, and they check IDs, links and secret patterns before anything lands. It never reads chat transcripts.
+
+Scheduling is up to you. A scheduled job needs one line: "In <repo>, use $bstack:mem-update."
+
+## Limits
+
+- Codex's `workspace-write` sandbox makes `.agents/` read-only. A session there cannot write inbox notes or run `mem-setup` until you approve the write or use full access. Measured with Codex CLI 0.160.0.
+- Claude Code subagents run Claude models only. `docs/harness/claude-code.md` maps the Codex names in the skills, and says what to do about GPT review seats.
+- A team repository keeps `.agents/bstack/` and `.agents/memory/` out of git through `.git/info/exclude`. That is not a privacy boundary.
+
+## Changing bstack
+
+Edit the files in this repository. A linked install sees the change in the next chat. An installed copy needs a version bump in both manifests and a reinstall, as the repository README says. `python3 -m unittest discover -s tests` from the repository root checks the structure and the memory scripts.

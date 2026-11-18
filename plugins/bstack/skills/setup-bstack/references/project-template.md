@@ -1,0 +1,61 @@
+# Project file template
+
+`setup-bstack` writes this file to `.agents/bstack/project.md`. Other bstack skills read it by these exact headings. Every section is optional, so write only the ones the repository gives you something for. The title is always there.
+
+```markdown
+# <Project> for bstack
+
+## Read first
+- `AGENTS.md`
+- `docs/<instruction file the project owns>.md`
+
+## Verification map
+| Check | Command | Proof kind | Required when |
+| --- | --- | --- | --- |
+| Lint | `<script>` | static | any source change |
+| Unit tests | `<script> <filter>` | pure | logic changes |
+
+## Review
+Review angles for this codebase, or the project review skill that `review` hands over to.
+
+## Delivery
+Limits such as "never merge", the target branch, who lands PRs.
+
+## Pull requests
+PR template path or PR skill.
+
+## Records
+Where long-task run records and handoffs go.
+```
+
+## What each section holds
+
+| Section | Holds | Source in the repository |
+| --- | --- | --- |
+| Read first | Instruction files to read before work, beyond `AGENTS.md`. One path per line, with a few words on when it matters. | Design docs, `CONTRIBUTING`, architecture and style guides, `CLAUDE.md` when it holds more than a pointer |
+| Verification map | One row per check a change can owe. | `package.json` scripts, `justfile`, `Makefile`, `pyproject.toml`, and the commands CI runs |
+| Review | Angles worth a reviewer's time here, as a short list, or the path of the project's review skill. | A skill named `*review*` under `.agents/skills/` or `.claude/skills/`, `CODEOWNERS`, review notes in the docs |
+| Delivery | Limits on what an agent may do with the result. | Release docs, branch rules, instructions that name who merges |
+| Pull requests | The template path, or the PR skill. | `.github/pull_request_template.md`, `.github/PULL_REQUEST_TEMPLATE/`, a skill named `*pr*` |
+| Records | Where run records and handoffs go. | An existing records folder, else leave the section out |
+
+## Verification rows
+
+- **Check** is a short name such as `Lint` or `Web journey`.
+- **Command** is the exact entry point from the repository, with its arguments as the repository writes them. Never write a command you did not find. When a row is real but its command is not obvious, write `ask` and list it in the report.
+- **Proof kind** is one of the seven kinds below.
+- **Required when** names the change that owes the check, in a few words. Use what CI enforces as the evidence.
+
+| Proof kind | Meaning |
+| --- | --- |
+| `static` | Lint, types |
+| `pure` | Unit tests of pure logic |
+| `fake` | Workflow against fakes or mocks |
+| `integration` | Real services or runtime |
+| `browser` | A browser drives the change |
+| `device` | Simulator or device |
+| `human` | Judgment no check can settle |
+
+## Point, do not copy
+
+The repository already owns its scripts, CI, docs and templates. The project file points at them with a path or a command and adds only what no file says yet, such as which check proves which kind of change. When a doc already states a limit, link the doc and state the limit in a few words.

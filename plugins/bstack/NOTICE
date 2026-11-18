@@ -1,0 +1,3 @@
+bstack adapts pstack 0.15.43 by Lauren Tan, under the MIT License in LICENSE.
+pstack source: https://github.com/cursor/plugins/tree/3fa33bb/pstack
+Parts also come from c-stack, Bruce's earlier adaptation of pstack for Cantor.

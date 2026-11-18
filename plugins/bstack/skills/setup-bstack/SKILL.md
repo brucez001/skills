@@ -1,0 +1,66 @@
+---
+name: setup-bstack
+description: Use for $bstack:setup-bstack, "set up bstack for this project", or when a project has no .agents/bstack/project.md. Run once per project. Writes .agents/bstack/project.md from the repository's own scripts, CI, PR template and docs, converts older c-stack project files, and checks the host's model routing.
+disable-model-invocation: true
+---
+
+# Setup bstack
+
+Tool names here are Codex's. In Claude Code, read `../../docs/harness/claude-code.md` first.
+
+Write `.agents/bstack/project.md`, the file the other bstack skills read to learn this project. Build it from what the repository already owns. Point at those files, do not copy them.
+
+Run once per project. Run again to refresh the file after the scripts, CI or docs change.
+
+The main checkout holds the project file. From a worktree, use the parent of `git rev-parse --path-format=absolute --git-common-dir`.
+
+## Steps
+
+### 1. Find what the project owns
+
+Read, do not run.
+
+- Scripts: `package.json` (and workspace packages), `justfile`, `Makefile`, `pyproject.toml`, `Cargo.toml`, `go.mod` and similar.
+- CI: `.github/workflows/`, `.buildkite/`, `.circleci/`, `.gitlab-ci.yml`. Note which commands CI runs on every PR.
+- Pull request template: `.github/pull_request_template.md`, `.github/PULL_REQUEST_TEMPLATE/`.
+- Docs and instructions: `AGENTS.md`, `CLAUDE.md`, `CONTRIBUTING`, architecture, design and style docs, release and delivery docs, `CODEOWNERS`.
+- Project skills: `.agents/skills/` and `.claude/skills/`. Note any skill named `*review*` or `*pr*`.
+
+If `.agents/bstack/project.md` already exists, read it first. Keep what Bruce wrote and change only what the repository no longer supports.
+
+### 2. Convert older c-stack files
+
+If `.agents/c-stack/project.json` or `.agents/c-stack/verification.md` exists, convert them by [references/c-stack-conversion.md](references/c-stack-conversion.md) instead of starting from the repository alone. Still check each converted command against the scripts from step 1.
+
+### 3. Write the file
+
+Use [references/project-template.md](references/project-template.md). It holds the exact headings and what goes under each.
+
+- Write only the sections the repository gives you something for.
+- Every command in the Verification map must exist in the repository. Mark a real check whose command you cannot find as `ask` and list it in the report.
+- Pick each row's proof kind from the seven in the template. Use CI as the evidence for "Required when".
+- Put limits that a doc already states as a link to the doc and a few words.
+- Do not run the checks to prove them. Bruce reads the table.
+
+### 4. Check the model routing
+
+Follow [references/model-routing.md](references/model-routing.md). Check that the host's instructions define a model for each of the five roles. They are implementation, read-heavy exploration, primary review, second-opinion review and architecture. If a role is missing, print the suggested block. Do not edit any profile or instruction file.
+
+### 5. Say what happens to the file
+
+Decide personal or team by [references/repository-kind.md](references/repository-kind.md), and state the evidence in one line.
+
+- Personal repository. The file will be committed. You do not commit it. Name the path so Bruce can.
+- Team repository. The file stays local. Append `.agents/bstack/` to the file `git rev-parse --path-format=absolute --git-path info/exclude` prints, unless it is there. If git already tracks the file, say so and leave it.
+
+### 6. Report
+
+Report briefly.
+
+- The path written, and which sections it has.
+- What came from where, in a line or two. Name any c-stack files converted and say they can be retired once Bruce accepts the new file, except files a project skill still reads.
+- Rows marked `ask`, and checks you found in CI but could not map.
+- Whether model routing is complete, with the suggested block when it is not.
+- Whether the file will be committed or stays local.
+
+End by offering memory once: "Set up memory for this project with `$bstack:mem-setup`?" Skip the offer when `.agents/memory/MEMORY.md` already exists.
