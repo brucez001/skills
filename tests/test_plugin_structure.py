@@ -56,10 +56,22 @@ class MarketplaceTest(unittest.TestCase):
         claude = json.loads((ROOT / ".claude-plugin/marketplace.json").read_text())
         codex = json.loads((ROOT / ".agents/plugins/marketplace.json").read_text())
         self.assertEqual(claude["name"], codex["name"])
+        self.assertNotEqual(claude["name"], "agent-skills", "Claude Code reserves agent-skills for Anthropic")
         self.assertEqual(
             sorted((p["name"], str((ROOT / p["source"]).resolve())) for p in claude["plugins"]),
             sorted((p["name"], str((ROOT / p["source"]["path"]).resolve())) for p in codex["plugins"]),
         )
+
+    def test_claude_marketplace_lists_each_plugin_skill(self):
+        claude = json.loads((ROOT / ".claude-plugin/marketplace.json").read_text())
+        for entry in claude["plugins"]:
+            with self.subTest(plugin=entry["name"]):
+                skills = sorted((ROOT / entry["source"] / "skills").glob("*/SKILL.md"))
+                self.assertEqual(
+                    entry.get("skills"),
+                    [f"./skills/{skill.parent.name}" for skill in skills],
+                    "npx skills groups a plugin's skills only when the marketplace lists them",
+                )
 
     def test_manifests_agree(self):
         for plugin in plugin_dirs():
@@ -73,13 +85,14 @@ class MarketplaceTest(unittest.TestCase):
 
 
 class SkillTest(unittest.TestCase):
-    def skills(self):
+    def plugin_skills(self):
         for plugin in plugin_dirs():
             for skill in sorted((plugin / "skills").glob("*/SKILL.md")):
                 yield skill.parent
 
     def test_frontmatter(self):
-        for skill in self.skills():
+        standalone = sorted((ROOT / "skills").glob("*/"))
+        for skill in [*standalone, *self.plugin_skills()]:
             with self.subTest(skill=skill.name):
                 fields = frontmatter(skill / "SKILL.md")
                 self.assertIsNotNone(fields, "missing frontmatter")
@@ -87,7 +100,7 @@ class SkillTest(unittest.TestCase):
                 self.assertTrue(fields.get("description"))
 
     def test_principles_are_hidden_in_both_hosts(self):
-        for skill in self.skills():
+        for skill in self.plugin_skills():
             if not skill.name.startswith("principle-"):
                 continue
             with self.subTest(skill=skill.name):
@@ -97,7 +110,7 @@ class SkillTest(unittest.TestCase):
 
 
     def test_skills_with_tool_steps_point_claude_code_at_the_harness(self):
-        for skill in self.skills():
+        for skill in self.plugin_skills():
             text = (skill / "SKILL.md").read_text()
             body = text.split("---", 2)[-1]
             if "spawn_agent" in body or "$bstack:" in body:
@@ -106,12 +119,12 @@ class SkillTest(unittest.TestCase):
 
 
 class ContentTest(unittest.TestCase):
-    def markdown_files(self):
+    def plugin_markdown_files(self):
         for plugin in plugin_dirs():
             yield from sorted(plugin.rglob("*.md"))
 
     def test_relative_links_resolve(self):
-        for path in self.markdown_files():
+        for path in [*(ROOT / "skills").rglob("*.md"), *self.plugin_markdown_files()]:
             for target in LINK.findall(path.read_text()):
                 if re.match(r"^(https?:|mailto:|#|<)", target):
                     continue
@@ -132,7 +145,7 @@ class ContentTest(unittest.TestCase):
             re.compile(rf"\*\*(?:{principles})\*\*"),
             re.compile(rf"playbooks/(?:{playbooks})\.md"),
         ]
-        for path in self.markdown_files():
+        for path in self.plugin_markdown_files():
             text = path.read_text()
             for pattern in patterns:
                 with self.subTest(file=str(path.relative_to(ROOT)), pattern=pattern.pattern[:40]):

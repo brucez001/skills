@@ -1,55 +1,75 @@
-# agent-plugins
+# agent-skills
 
-Bruce's plugins and skills for Codex and Claude Code. The repository is one marketplace, named `agent-plugins`, that both hosts can install from.
+Bruce's standalone skills and plugins for Codex and Claude Code.
 
-| Plugin | What it is |
-| --- | --- |
-| [bstack](plugins/bstack/README.md) | Engineering workflow: one mode skill with playbooks, principle skills, review skills and project memory |
+| Name | Type | Use |
+| --- | --- | --- |
+| [ask-claude](skills/ask-claude/SKILL.md) | Standalone skill | Check the local Claude Code connection and delegate work in a terminal or headless session |
+| [bstack](plugins/bstack/README.md) | Plugin | Engineering workflow with playbooks, principle skills, review skills and project memory |
+
+## Install with `npx skills`
+
+```bash
+npx skills@latest add brucez001/agent-skills
+```
+
+The picker groups bstack's skills under **Bstack** and lists standalone skills under **Other**. Select a group to take all of its skills, or select single skills. Add `-g` to install for every project.
+
+```bash
+# List what the repository offers
+npx skills@latest add brucez001/agent-skills --list
+# Install one skill without the picker
+npx skills@latest add brucez001/agent-skills --skill ask-claude -g
+```
+
+`npx skills` installs each skill on its own. Skills taken from bstack this way lose the `bstack:` prefix and the plugin's shared `docs/`, so install bstack as a plugin for the full workflow.
+
+## Install a plugin
+
+The marketplace is named `agent-plugins` because Claude Code reserves `agent-skills` for Anthropic.
+
+### Claude Code
+
+```bash
+claude plugin marketplace add brucez001/agent-skills
+claude plugin install bstack@agent-plugins
+```
+
+After a version bump, run `claude plugin marketplace update agent-plugins` and then `claude plugin update bstack@agent-plugins`.
+
+### Codex
+
+```bash
+codex plugin marketplace add brucez001/agent-skills
+codex plugin add bstack@agent-plugins
+```
+
+After a version bump, run `codex plugin marketplace upgrade` and then `codex plugin add bstack@agent-plugins` again. For the Jarvis profile, prefix the commands with `CODEX_HOME=~/.config/jarvis/codex`. Use one install method per profile, or every skill is listed twice.
+
+## Work on this checkout
+
+Codex reads skills from `.agents/skills/` in a project and from `~/.agents/skills/` for every project. Link a skill or plugin folder so edits apply in the next chat. A linked plugin folder gets its `bstack:` prefix from `.claude-plugin/plugin.json`.
+
+```bash
+mkdir -p ~/.agents/skills
+ln -s ~/myData/AIWorkspace/agent-skills/skills/ask-claude ~/.agents/skills/ask-claude
+ln -s ~/myData/AIWorkspace/agent-skills/plugins/bstack ~/.agents/skills/bstack
+```
+
+For one Claude Code session against the working copy, run `claude --plugin-dir ~/myData/AIWorkspace/agent-skills/plugins/bstack`. To install from the checkout rather than GitHub, pass `~/myData/AIWorkspace/agent-skills` to `marketplace add`.
 
 ## Layout
 
 ```text
-.claude-plugin/marketplace.json    Claude Code's plugin list
+.claude-plugin/marketplace.json    Claude Code's plugin list, also read by npx skills
 .agents/plugins/marketplace.json   Codex's plugin list
+skills/<skill>/SKILL.md            Standalone skills
 plugins/<name>/
   .claude-plugin/plugin.json
   .codex-plugin/plugin.json
   skills/<skill>/SKILL.md
 tests/                             python3 -m unittest discover -s tests
 ```
-
-A standalone skill goes into a plugin. Start a new plugin when it does not belong in an existing one, and list it in both marketplace files.
-
-## Install
-
-### Codex, linked (edits apply in the next chat)
-
-Codex reads skills from `.agents/skills/` in a project and from `~/.agents/skills/` for every project. A linked plugin folder gets its `bstack:` prefix from `.claude-plugin/plugin.json`.
-
-```bash
-# one project
-mkdir -p .agents/skills && ln -s ~/myData/AIWorkspace/agent-plugins/plugins/bstack .agents/skills/bstack
-# every project
-ln -s ~/myData/AIWorkspace/agent-plugins/plugins/bstack ~/.agents/skills/bstack
-```
-
-### Codex, installed (a copy at a version)
-
-```bash
-codex plugin marketplace add ~/myData/AIWorkspace/agent-plugins
-codex plugin add bstack@agent-plugins
-```
-
-An installed plugin is a copy. To pick up changes, bump `version` in both of the plugin's manifests and run `codex plugin add bstack@agent-plugins` again. For the Jarvis profile, prefix the commands with `CODEX_HOME=~/.config/jarvis/codex`. Use one install method per profile, or every skill is listed twice.
-
-### Claude Code
-
-```bash
-claude plugin marketplace add ~/myData/AIWorkspace/agent-plugins
-claude plugin install bstack@agent-plugins
-```
-
-After a version bump, run `claude plugin marketplace update agent-plugins` and then `claude plugin update bstack@agent-plugins`. For one session against the working copy, run `claude --plugin-dir ~/myData/AIWorkspace/agent-plugins/plugins/bstack`.
 
 ## Checks
 

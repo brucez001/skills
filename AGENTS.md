@@ -1,6 +1,6 @@
-# agent-plugins
+# agent-skills
 
-This repository holds Bruce's plugins and skills. Each plugin under `plugins/` installs in both Codex and Claude Code.
+This repository holds Bruce's standalone skills under `skills/<name>/` and plugins under `plugins/<name>/`. Each plugin installs in both Codex and Claude Code and keeps its bundled skills in its own `skills/` folder.
 
 - Run `python3 -m unittest discover -s tests` after every change. Add a check to `tests/` rather than a rule to this file when a mistake could recur.
 - A plugin's two manifests, `.claude-plugin/plugin.json` and `.codex-plugin/plugin.json`, carry the same name and version. Bump the version when a change should reach installed copies.
