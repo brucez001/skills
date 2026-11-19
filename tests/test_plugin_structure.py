@@ -62,16 +62,24 @@ class MarketplaceTest(unittest.TestCase):
             sorted((p["name"], str((ROOT / p["source"]["path"]).resolve())) for p in codex["plugins"]),
         )
 
-    def test_claude_marketplace_lists_each_plugin_skill(self):
+    def test_npx_skills_lists_standalone_skills_then_each_plugin(self):
         claude = json.loads((ROOT / ".claude-plugin/marketplace.json").read_text())
-        for entry in claude["plugins"]:
-            with self.subTest(plugin=entry["name"]):
-                skills = sorted((ROOT / entry["source"] / "skills").glob("*/SKILL.md"))
+        standalone = json.loads((ROOT / ".claude-plugin/plugin.json").read_text())
+        groups = [(entry["name"], ROOT / entry["source"], entry.get("skills")) for entry in claude["plugins"]]
+        groups.append((standalone["name"], ROOT, standalone.get("skills")))
+        for name, base, listed in groups:
+            with self.subTest(group=name):
+                skills = sorted((base / "skills").glob("*/SKILL.md"))
                 self.assertEqual(
-                    entry.get("skills"),
+                    listed,
                     [f"./skills/{skill.parent.name}" for skill in skills],
-                    "npx skills groups a plugin's skills only when the marketplace lists them",
+                    "npx skills groups only the skills a manifest lists",
                 )
+        self.assertLess(
+            standalone["name"],
+            min(entry["name"] for entry in claude["plugins"]),
+            "npx skills orders groups by name, and standalone skills should come first",
+        )
 
     def test_manifests_agree(self):
         for plugin in plugin_dirs():

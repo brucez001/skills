@@ -13,7 +13,7 @@ Bruce's standalone skills and plugins for Codex and Claude Code.
 npx skills@latest add brucez001/agent-skills
 ```
 
-The picker groups bstack's skills under **Bstack** and lists standalone skills under **Other**. Select a group to take all of its skills, or select single skills. Add `-g` to install for every project.
+The picker lists standalone skills under **Agent Skills**, then each plugin's skills under the plugin's name, such as **Bstack**. Select a group to take all of its skills, or select single skills. Add `-g` to install for every project.
 
 ```bash
 # List what the repository offers
@@ -22,7 +22,7 @@ npx skills@latest add brucez001/agent-skills --list
 npx skills@latest add brucez001/agent-skills --skill ask-claude -g
 ```
 
-`npx skills` installs each skill on its own. Skills taken from bstack this way lose the `bstack:` prefix and the plugin's shared `docs/`, so install bstack as a plugin for the full workflow.
+`npx skills` installs only skills. Selecting **Bstack** copies its skills out of the plugin, without the `bstack:` prefix or the plugin's shared `docs/`. Install bstack as a plugin for the full workflow.
 
 ## Install a plugin
 
@@ -62,6 +62,7 @@ For one Claude Code session against the working copy, run `claude --plugin-dir ~
 
 ```text
 .claude-plugin/marketplace.json    Claude Code's plugin list, also read by npx skills
+.claude-plugin/plugin.json         Standalone skill group for npx skills
 .agents/plugins/marketplace.json   Codex's plugin list
 skills/<skill>/SKILL.md            Standalone skills
 plugins/<name>/

@@ -1,0 +1,7 @@
+{
+  "name": "agent-skills",
+  "description": "Bruce's standalone skills.",
+  "skills": [
+    "./skills/ask-claude"
+  ]
+}
