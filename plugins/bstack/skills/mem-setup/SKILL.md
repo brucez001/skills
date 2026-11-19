@@ -2,6 +2,8 @@
 name: mem-setup
 description: Use for $bstack:mem-setup, "set up memory for this project", "import the existing memory", or when a project needs its .agents/memory/ created. Creates MEMORY.md, inbox/ and the folder's .gitignore, or imports an existing memory without renumbering. Shows a plan first and applies only what Bruce confirms.
 disable-model-invocation: true
+metadata:
+  internal: "true"
 ---
 
 # Set up memory

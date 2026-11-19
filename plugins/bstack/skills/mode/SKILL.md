@@ -2,6 +2,8 @@
 name: mode
 description: bstack's agent style for concise, detailed responses, deliberate subagents, plain prose, simple code, and verified work. Use for $bstack:mode or requests to work in this style.
 disable-model-invocation: true
+metadata:
+  internal: "true"
 ---
 
 # bstack mode

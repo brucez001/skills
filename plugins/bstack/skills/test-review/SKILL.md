@@ -2,6 +2,8 @@
 name: test-review
 description: "Review unit and end-to-end tests for meaningful regression protection; identify unnecessary coverage, simplify test complexity without losing valuable checks, and find changed behavior no test covers. Use for $bstack:test-review, 'review the tests', 'are these tests worth keeping', 'do we need tests for this', or when a change adds or edits tests. Returns findings, not edits, unless cleanup is asked for."
 disable-model-invocation: true
+metadata:
+  internal: "true"
 ---
 
 # Test review

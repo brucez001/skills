@@ -2,6 +2,8 @@
 name: review
 description: "Adversarial review of a diff, branch, commit range, PR, design or plan. Adversaries try to break it, and only findings proven by a run survive. Use for $bstack:review, 'review this diff', 'review this branch', 'review this PR', 'adversarial review', 'multi-model review', 'challenge this', 'stress test this code', 'find blind spots', or 'tear this apart'. Read-only; returns findings, not fixes."
 disable-model-invocation: true
+metadata:
+  internal: "true"
 ---
 
 # Review

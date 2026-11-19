@@ -2,6 +2,8 @@
 name: setup-bstack
 description: Use for $bstack:setup-bstack, "set up bstack for this project", or when a project has no .agents/bstack/project.md. Run once per project. Writes .agents/bstack/project.md from the repository's own scripts, CI, PR template and docs, converts older c-stack project files, and checks the host's model routing.
 disable-model-invocation: true
+metadata:
+  internal: "true"
 ---
 
 # Setup bstack

@@ -2,6 +2,8 @@
 name: teach
 description: "Explain a body of work plainly so a person actually understands it, with a small diagram when a picture is faster than sentences. Use for $bstack:teach, 'teach me this', 'explain this to me', 'explain it with a diagram', 'draw it', 'help me really understand X', 'walk me through this change or subsystem'. Weaves how it works (the how skill) and why it is built that way (the git history) into one clear explanation."
 disable-model-invocation: true
+metadata:
+  internal: "true"
 ---
 
 # Teach

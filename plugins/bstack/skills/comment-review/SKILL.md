@@ -2,6 +2,8 @@
 name: comment-review
 description: "Review changed code comments against a default of none: a fresh reviewer judges each comment, then accepted findings are fixed and claimed constraints get an offer to encode them. Use for $bstack:comment-review, 'review the comments', 'cut the comments', 'remove unnecessary comments', or when a change adds comments."
 disable-model-invocation: true
+metadata:
+  internal: "true"
 ---
 
 # Comment review

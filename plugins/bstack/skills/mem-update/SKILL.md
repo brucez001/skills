@@ -1,6 +1,8 @@
 ---
 name: mem-update
 description: Use when asked to remember something, to save a decision or correction to memory, or to "update memory" or "update the project memory", and for $bstack:mem-update. Folds inbox notes, repository changes and this session's decisions and corrections into the project's .agents/memory/ in four guarded steps. Use $bstack:mem-setup first when the project has no memory.
+metadata:
+  internal: "true"
 ---
 
 # Update memory

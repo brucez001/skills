@@ -62,25 +62,6 @@ class MarketplaceTest(unittest.TestCase):
             sorted((p["name"], str((ROOT / p["source"]["path"]).resolve())) for p in codex["plugins"]),
         )
 
-    def test_npx_skills_lists_standalone_skills_then_each_plugin(self):
-        claude = json.loads((ROOT / ".claude-plugin/marketplace.json").read_text())
-        standalone = json.loads((ROOT / ".claude-plugin/plugin.json").read_text())
-        groups = [(entry["name"], ROOT / entry["source"], entry.get("skills")) for entry in claude["plugins"]]
-        groups.append((standalone["name"], ROOT, standalone.get("skills")))
-        for name, base, listed in groups:
-            with self.subTest(group=name):
-                skills = sorted((base / "skills").glob("*/SKILL.md"))
-                self.assertEqual(
-                    listed,
-                    [f"./skills/{skill.parent.name}" for skill in skills],
-                    "npx skills groups only the skills a manifest lists",
-                )
-        self.assertLess(
-            standalone["name"],
-            min(entry["name"] for entry in claude["plugins"]),
-            "npx skills orders groups by name, and standalone skills should come first",
-        )
-
     def test_manifests_agree(self):
         for plugin in plugin_dirs():
             with self.subTest(plugin=plugin.name):
@@ -106,6 +87,14 @@ class SkillTest(unittest.TestCase):
                 self.assertIsNotNone(fields, "missing frontmatter")
                 self.assertEqual(fields.get("name"), skill.name)
                 self.assertTrue(fields.get("description"))
+
+    def test_npx_skills_lists_only_standalone_skills(self):
+        hidden = re.compile(r'^metadata:\n  internal: "true"$', re.MULTILINE)
+        standalone = sorted((ROOT / "skills").glob("*/"))
+        for skill, should_hide in [*((s, False) for s in standalone), *((s, True) for s in self.plugin_skills())]:
+            with self.subTest(skill=str(skill.relative_to(ROOT))):
+                head = (skill / "SKILL.md").read_text().split("\n---", 1)[0]
+                self.assertEqual(bool(hidden.search(head)), should_hide, "npx skills shows only standalone skills")
 
     def test_principles_are_hidden_in_both_hosts(self):
         for skill in self.plugin_skills():

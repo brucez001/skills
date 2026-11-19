@@ -2,6 +2,8 @@
 name: how
 description: "Use for $bstack:how, \"how does X work\", code walkthroughs before changing something, and placement / ownership / layering questions (\"where should this live\", \"which package owns this\", \"is this the right layer\"). Explains subsystem architecture, runtime flow, onboarding mental models. For motivation, read the history with `git log` and `git blame`."
 disable-model-invocation: true
+metadata:
+  internal: "true"
 ---
 
 # How
