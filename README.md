@@ -42,7 +42,7 @@ codex plugin marketplace add brucez001/agent-skills
 codex plugin add bstack@agent-plugins
 ```
 
-After a version bump, run `codex plugin marketplace upgrade` and then `codex plugin add bstack@agent-plugins` again. For the Jarvis profile, prefix the commands with `CODEX_HOME=~/.config/jarvis/codex`.
+After a version bump, run `codex plugin marketplace upgrade` and then `codex plugin add bstack@agent-plugins` again.
 
 ## Skills I come back to
 
