@@ -16,10 +16,8 @@ npx skills@latest add brucez001/agent-skills
 The picker lists the standalone skills. Plugins are not listed; install them below. Add `-g` to install for every project.
 
 ```bash
-# List the skills
-npx skills@latest add brucez001/agent-skills --list
-# Install one skill without the picker
-npx skills@latest add brucez001/agent-skills --skill ask-claude -g
+npx skills@latest add brucez001/agent-skills --list                 # List the skills
+npx skills@latest add brucez001/agent-skills --skill ask-claude -g  # Install one skill without the picker
 ```
 
 ## Install a plugin
