@@ -5,7 +5,7 @@ Bruce's standalone skills and plugins for Codex and Claude Code.
 | Name | Type | Use |
 | --- | --- | --- |
 | [ask-claude](skills/ask-claude/SKILL.md) | Standalone skill | Check the local Claude Code connection and delegate work in a terminal or headless session |
-| [bstack](plugins/bstack/README.md) | Plugin | Engineering workflow with playbooks, principle skills, review skills and project memory |
+| [bstack](plugins/bstack/README.md) | Plugin | Engineering workflow with playbooks, principle skills, review skills and project memory, inspired by [pstack](https://github.com/cursor/plugins/tree/main/pstack) |
 
 ## Install a skill
 
@@ -43,3 +43,10 @@ codex plugin add bstack@agent-plugins
 ```
 
 After a version bump, run `codex plugin marketplace upgrade` and then `codex plugin add bstack@agent-plugins` again. For the Jarvis profile, prefix the commands with `CODEX_HOME=~/.config/jarvis/codex`.
+
+## Skills I come back to
+
+| Collection | What it is |
+| --- | --- |
+| [pstack](https://github.com/cursor/plugins/tree/main/pstack) | Lauren Tan's engineering workflow for Cursor and Claude Code, and the base bstack adapts |
+| [emilkowalski/skills](https://github.com/emilkowalski/skills) | Emil Kowalski's skills for UI design, animation and interaction |
