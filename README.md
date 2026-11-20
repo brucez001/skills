@@ -13,34 +13,36 @@ Bruce's standalone skills and plugins for Codex and Claude Code.
 npx skills@latest add brucez001/agent-skills
 ```
 
-The picker lists the standalone skills. Plugins are not listed; install them below. Add `-g` to install for every project.
+The picker lists the standalone skills and installs them into the current project. Plugins are not listed; install them below. Add `-g` to install for every project.
 
 ```bash
-npx skills@latest add brucez001/agent-skills --list                 # List the skills
-npx skills@latest add brucez001/agent-skills --skill ask-claude -g  # Install one skill without the picker
+npx skills@latest add brucez001/agent-skills --list              # List the skills
+npx skills@latest add brucez001/agent-skills --skill ask-claude  # Install one skill without the picker
 ```
 
 ## Install a plugin
 
-The marketplace is named `agent-plugins` because Claude Code reserves `agent-skills` for Anthropic.
+Run these from the project. The marketplace is named `agent-plugins` because Claude Code reserves `agent-skills` for Anthropic.
 
 ### Claude Code
 
 ```bash
-claude plugin marketplace add brucez001/agent-skills
-claude plugin install bstack@agent-plugins
+claude plugin marketplace add brucez001/agent-skills --scope project
+claude plugin install bstack@agent-plugins --scope project
 ```
 
-After a version bump, run `claude plugin marketplace update agent-plugins` and then `claude plugin update bstack@agent-plugins`.
+Both write to the project's `.claude/settings.json`; commit it to share the plugin with the team. Use `--scope local` to keep it to yourself, or leave out `--scope` to install for every project. After a version bump, run `claude plugin marketplace update agent-plugins` and then `claude plugin update bstack@agent-plugins`.
 
 ### Codex
 
+Codex installs plugins for every project, so copy the plugin into the project's `.agents/skills/` instead. Codex loads it there with the `bstack:` prefix.
+
 ```bash
-codex plugin marketplace add brucez001/agent-skills
-codex plugin add bstack@agent-plugins
+src="$(mktemp -d)" && git clone -q --depth 1 https://github.com/brucez001/agent-skills "$src"
+mkdir -p .agents/skills && cp -R "$src/plugins/bstack" .agents/skills/
 ```
 
-After a version bump, run `codex plugin marketplace upgrade` and then `codex plugin add bstack@agent-plugins` again.
+Run both lines again to update. To install for every project instead, run `codex plugin marketplace add brucez001/agent-skills` and then `codex plugin add bstack@agent-plugins`.
 
 ## Skills I come back to
 

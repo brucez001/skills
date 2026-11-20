@@ -1,2 +1,4 @@
+interface:
+  display_name: "bstack:test-review"
 policy:
   allow_implicit_invocation: false

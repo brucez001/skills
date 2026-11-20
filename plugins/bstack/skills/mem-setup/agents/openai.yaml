@@ -1,2 +1,4 @@
+interface:
+  display_name: "bstack:mem-setup"
 policy:
   allow_implicit_invocation: false

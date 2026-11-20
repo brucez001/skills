@@ -1,2 +1,4 @@
+interface:
+  display_name: "bstack:principle-prove-it-works"
 policy:
   allow_implicit_invocation: false

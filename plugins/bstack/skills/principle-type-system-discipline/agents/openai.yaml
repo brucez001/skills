@@ -1,2 +1,4 @@
+interface:
+  display_name: "bstack:principle-type-system-discipline"
 policy:
   allow_implicit_invocation: false

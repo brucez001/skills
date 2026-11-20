@@ -1,2 +1,4 @@
+interface:
+  display_name: "bstack:principle-separate-before-serializing-shared-state"
 policy:
   allow_implicit_invocation: false

@@ -1,2 +1,4 @@
+interface:
+  display_name: "bstack:principle-redesign-from-first-principles"
 policy:
   allow_implicit_invocation: false

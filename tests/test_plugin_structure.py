@@ -105,6 +105,13 @@ class SkillTest(unittest.TestCase):
                 policy = (skill / "agents/openai.yaml").read_text()
                 self.assertRegex(policy, r"allow_implicit_invocation:\s*false")
 
+    def test_codex_shows_plugin_skills_by_their_lowercase_name(self):
+        for skill in self.plugin_skills():
+            with self.subTest(skill=str(skill.relative_to(ROOT))):
+                name = f"{skill.parents[1].name}:{skill.name}"
+                config = (skill / "agents/openai.yaml").read_text()
+                self.assertIn(f'display_name: "{name}"', config, "without it the Codex app title-cases the name")
+
 
     def test_skills_with_tool_steps_point_claude_code_at_the_harness(self):
         for skill in self.plugin_skills():
