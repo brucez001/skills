@@ -13,43 +13,34 @@ Bruce's standalone skills and plugins for Codex and Claude Code.
 npx skills@latest add brucez001/agent-skills
 ```
 
-The picker lists the standalone skills and installs them into the current project. Plugins are not listed; install them below. Add `-g` to install for every project.
+The picker lists the standalone skills. Plugins are not listed; install them below. Add `-g` to install for every project.
 
 ```bash
-npx skills@latest add brucez001/agent-skills --list              # List the skills
-npx skills@latest add brucez001/agent-skills --skill ask-claude  # Install one skill without the picker
+npx skills@latest add brucez001/agent-skills --list                 # List the skills
+npx skills@latest add brucez001/agent-skills --skill ask-claude -g  # Install one skill without the picker
 ```
 
 ## Install a plugin
 
-Run these from the project. The marketplace is named `agent-plugins` because Claude Code reserves `agent-skills` for Anthropic.
+The marketplace is named `agent-plugins` because Claude Code reserves `agent-skills` for Anthropic.
 
 ### Claude Code
 
 ```bash
-claude plugin marketplace add brucez001/agent-skills --scope project
-claude plugin install bstack@agent-plugins --scope project
+claude plugin marketplace add brucez001/agent-skills
+claude plugin install bstack@agent-plugins
 ```
 
-Both write to the project's `.claude/settings.json`; commit it to share the plugin with the team. Use `--scope local` to keep it to yourself, or leave out `--scope` to install for every project. After a version bump, run `claude plugin marketplace update agent-plugins` and then `claude plugin update bstack@agent-plugins`.
+After a version bump, run `claude plugin marketplace update agent-plugins` and then `claude plugin update bstack@agent-plugins`.
 
 ### Codex
-
-`codex plugin add` turns a plugin on for every project. To keep bstack to one project, turn it off for your user and on in the project.
 
 ```bash
 codex plugin marketplace add brucez001/agent-skills
 codex plugin add bstack@agent-plugins
 ```
 
-In `~/.codex/config.toml`, set bstack's `enabled` to `false`. Then add this to the project's `.codex/config.toml`, which Codex reads only in a trusted project:
-
-```toml
-[plugins."bstack@agent-plugins"]
-enabled = true
-```
-
-After a version bump, run `codex plugin marketplace upgrade` and then `codex plugin add bstack@agent-plugins` again. That turns bstack back on in `~/.codex/config.toml`, so set it to `false` again. To keep bstack in every project, leave it on.
+After a version bump, run `codex plugin marketplace upgrade` and then `codex plugin add bstack@agent-plugins` again.
 
 ## Skills I come back to
 
