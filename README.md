@@ -35,14 +35,21 @@ Both write to the project's `.claude/settings.json`; commit it to share the plug
 
 ### Codex
 
-Codex installs plugins for every project, so copy the plugin into the project's `.agents/skills/` instead. Codex loads it there with the `bstack:` prefix.
+`codex plugin add` turns a plugin on for every project. To keep bstack to one project, turn it off for your user and on in the project.
 
 ```bash
-src="$(mktemp -d)" && git clone -q --depth 1 https://github.com/brucez001/agent-skills "$src"
-mkdir -p .agents/skills && cp -R "$src/plugins/bstack" .agents/skills/
+codex plugin marketplace add brucez001/agent-skills
+codex plugin add bstack@agent-plugins
 ```
 
-Run both lines again to update. To install for every project instead, run `codex plugin marketplace add brucez001/agent-skills` and then `codex plugin add bstack@agent-plugins`.
+In `~/.codex/config.toml`, set bstack's `enabled` to `false`. Then add this to the project's `.codex/config.toml`, which Codex reads only in a trusted project:
+
+```toml
+[plugins."bstack@agent-plugins"]
+enabled = true
+```
+
+After a version bump, run `codex plugin marketplace upgrade` and then `codex plugin add bstack@agent-plugins` again. That turns bstack back on in `~/.codex/config.toml`, so set it to `false` again. To keep bstack in every project, leave it on.
 
 ## Skills I come back to
 
