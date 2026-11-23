@@ -29,8 +29,12 @@ LEFT_OUT_PLAYBOOKS = [
 FOREIGN_WORDS = [r"cursor-team-kit", r"poteto", r"\bpstack\b", r"subagent_type", r"\.cursor\b"]
 # Plugin files that may name pstack: attribution and the Claude Code mapping table.
 FOREIGN_ALLOWED = {"NOTICE", "LICENSE", "README.md", "docs/harness/claude-code.md"}
+HOST_SKILLS = {"skill-creator"}
 
 LINK = re.compile(r"\]\(([^)\s]+)\)")
+BOLD_SKILL = re.compile(r"\*\*([a-z][a-z0-9-]*)\*\*")
+INVOKED_SKILL = re.compile(r"[$/]bstack:([\w-]+)")
+README_SKILL_ROW = re.compile(r"^\| `([\w-]+)` \|", re.MULTILINE)
 
 
 def frontmatter(path):
@@ -135,6 +139,28 @@ class ContentTest(unittest.TestCase):
                 file_part = target.split("#", 1)[0]
                 with self.subTest(file=str(path.relative_to(ROOT)), link=target):
                     self.assertTrue((path.parent / file_part).exists())
+
+    def test_skill_references_name_a_skill(self):
+        for plugin in plugin_dirs():
+            skills = {s.parent.name for s in (plugin / "skills").glob("*/SKILL.md")}
+            for path in sorted(plugin.rglob("*.md")):
+                text = path.read_text()
+                for name in INVOKED_SKILL.findall(text):
+                    with self.subTest(file=str(path.relative_to(ROOT)), invoked=name):
+                        self.assertIn(name, skills)
+                for name in BOLD_SKILL.findall(text):
+                    with self.subTest(file=str(path.relative_to(ROOT)), bold=name):
+                        self.assertTrue(
+                            name in skills | HOST_SKILLS or f"principle-{name}" in skills,
+                            "lowercase bold names a skill, or a principle without its prefix",
+                        )
+
+    def test_readme_lists_every_skill_but_the_principles(self):
+        for plugin in plugin_dirs():
+            with self.subTest(plugin=plugin.name):
+                skills = {s.parent.name for s in (plugin / "skills").glob("*/SKILL.md")}
+                listed = README_SKILL_ROW.findall((plugin / "README.md").read_text())
+                self.assertEqual(sorted(listed), sorted(s for s in skills if not s.startswith("principle-")))
 
     def test_no_left_out_skill_is_referenced(self):
         names = "|".join(re.escape(n) for n in LEFT_OUT_SKILLS)
