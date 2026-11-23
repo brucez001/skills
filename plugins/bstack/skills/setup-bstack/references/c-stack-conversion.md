@@ -7,7 +7,7 @@ Read both files. Write the project file by these rules. Do not delete or edit th
 | In the old files | Goes to |
 | --- | --- |
 | `instructions` in `project.json` | Read first. Skip `AGENTS.md` and any memory file, since memory has its own read rule. |
-| `verification` entries | One Verification map row each. `id` becomes Check, `entry_point` becomes Command, `proof_kind` carries over when it is one of the seven kinds, and the first clause of `description` becomes Required when. |
+| `verification` entries | One Verification map row each. `id` becomes Check, `entry_point` becomes Command, `proof_kind` carries over when it is one of the template's kinds, and the first clause of `description` becomes Required when. |
 | The change-area table in `verification.md` | Rows or "Required when" text for the rows above. Point at the file for the detail. Do not copy its cells. |
 | `policy` | Delivery, in one line per limit. Name the doc it cites, such as a release process file. |
 | `domain_skill_roots` and skills named in `verification.md` | Review and Pull requests when a skill is named `*review*` or `*pr*`. Other skills stay where they are, listed in Read first only when a task would need them. |

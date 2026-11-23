@@ -96,6 +96,14 @@ class ContentTest(unittest.TestCase):
         self.assertEqual(found, PROJECT_HEADINGS)
         self.assertIn("| Check | Command | Proof kind | Required when |", block)
 
+    def test_mode_and_the_project_template_list_the_same_proof_kinds(self):
+        template = (SKILLS / "setup-bstack" / "references" / "project-template.md").read_text()
+        mode = (SKILLS / "mode" / "SKILL.md").read_text()
+        in_template = re.findall(r"^\| `([a-z]+)` \|", template, re.M)
+        in_mode = re.findall(r"^- `([a-z]+)`: ", mode.split("## Verification", 1)[1], re.M)
+        self.assertTrue(in_template)
+        self.assertEqual(in_mode, in_template)
+
     def test_the_inbox_spec_carries_the_agreed_format(self):
         text = (SKILLS / "mem-update" / "references" / "inbox-note.md").read_text()
         self.assertIn(".agents/memory/inbox/<YYYYMMDD-HHMMSS>-<slug>.md", text)

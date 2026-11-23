@@ -2,6 +2,8 @@
 
 Bruce's engineering workflow for Codex and Claude Code. It is [pstack](https://github.com/cursor/plugins/tree/main/pstack) by Lauren Tan, trimmed to the parts Bruce uses, with a few pieces from c-stack and a project memory that pstack does not have.
 
+bstack trusts what the code proves over what a reviewer believes. Names, types, structure, tests and formal checks carry that trust. Review and judgment cover only what no check can settle.
+
 ## Skills
 
 Invoke a skill by name: `$bstack:<name>` in Codex, `/bstack:<name>` in Claude Code.
@@ -12,6 +14,7 @@ Invoke a skill by name: `$bstack:<name>` in Codex, `/bstack:<name>` in Claude Co
 | `review` | Adversarial review of a diff, branch, range, PR or design. Findings count only when a run proves them. |
 | `lean-comment` | Moving what comments say into names, structure, checks and commit messages, and cutting the rest |
 | `lean-test` | Cutting low-return tests, making valuable flaky ones deterministic, and adding a test only where a real regression could escape |
+| `formal-verification` | Proving one promise where tests rarely reach the case that breaks it, such as event order, retries or a state machine. It leaves a project skill that rechecks the promise. Run again, it brings that check back in line after the code moves. |
 | `architect` | Types, signatures and module shape before code |
 | `how` | How a subsystem works, and where code should live |
 | `teach` | An explanation at your pace, with a small diagram when a picture is faster |
