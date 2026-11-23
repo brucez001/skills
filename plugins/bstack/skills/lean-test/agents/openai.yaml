@@ -1,4 +1,4 @@
 interface:
-  display_name: "bstack:test-review"
+  display_name: "bstack:lean-test"
 policy:
   allow_implicit_invocation: false

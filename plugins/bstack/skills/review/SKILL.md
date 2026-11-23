@@ -74,7 +74,7 @@ Adjust from there.
 - **Context shapes it.** A checkpoint reviews its delta against the whole change's intent and looks for direction problems (wrong layer, wrong approach, a contract change) rather than polish on unfinished work. A whole PR gets the full pass, including scope creep, unrelated changes, and whether the evidence the description claims exists.
 - **Escalate mid-review** when a glance turns up something surprising.
 
-At every depth, comments and tests get their own passes. Run the **comment-review** skill's reviewer over every comment the change adds or touches, and the **test-review** skill over changed tests and untested changed behavior. Give each the pinned `BASE`, `HEAD_REV`, paths and untracked list, and one of the review worktrees to read from, so it judges the same code. Ask each for findings only and skip its edit steps. Skip a pass when the diff gives it nothing to check. Their findings are judgment, not runs, so report them apart from the run-proven findings.
+At every depth, comments and tests get their own passes. Run the **lean-comment** skill over every comment the change adds or touches, and the **lean-test** skill over changed tests and untested changed behavior, both in read-only mode. Give each the pinned `BASE`, `HEAD_REV`, paths and untracked list, and one of the review worktrees to read from, or at Glance the checkout itself when its `HEAD` and fingerprint match the pinned ones, so it judges the same code. Skip a pass when the diff gives it nothing to check. Their findings are judgment, not runs, so report them apart from the run-proven findings.
 
 ## 5. Brief the reviewers
 

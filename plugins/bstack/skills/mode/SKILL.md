@@ -26,7 +26,7 @@ The remaining triggers live only here:
 - A fork you could settle by running something → settle it with a throwaway run in a scratch folder instead of asking.
 - Code → name the data shape first. Across a function boundary → **architect**. Contested design, or a request to review a change → **review**.
 - Prose, your reply included, and docs, PR descriptions, commit messages → write them per Writing the reply.
-- Before commit → strip slop from the diff: dead code, needless guards and casts, debug leftovers. Before you send your own change for review → **comment-review**.
+- Before commit → strip slop from the diff: dead code, needless guards and casts, debug leftovers. Before you push your own change or send it for review → **lean-comment**, and **lean-test** when it adds, edits or deletes tests or behavior. Run each on hunks no earlier pass judged, while the commit messages can still take what they move out of the code.
 - Shipping UI / CLI → drive it through the project's verification map (see Verification), or Computer Use for desktop UI.
 - A number you measured → say how you measured it and what would make it wrong before you report it.
 - PR status → the **Babysit** playbook.

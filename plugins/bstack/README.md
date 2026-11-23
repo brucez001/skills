@@ -10,8 +10,8 @@ Invoke a skill by name: `$bstack:<name>` in Codex, `/bstack:<name>` in Claude Co
 | --- | --- |
 | `mode` | Any substantive task. It restates the goal, picks a playbook, delegates, verifies and reports. |
 | `review` | Adversarial review of a diff, branch, range, PR or design. Findings count only when a run proves them. |
-| `comment-review` | Cutting comments to the ones that still constrain the code |
-| `test-review` | Cutting tests that do not protect behavior, and finding behavior nothing tests |
+| `lean-comment` | Moving what comments say into names, structure, checks and commit messages, and cutting the rest |
+| `lean-test` | Cutting low-return tests, making valuable flaky ones deterministic, and adding a test only where a real regression could escape |
 | `architect` | Types, signatures and module shape before code |
 | `how` | How a subsystem works, and where code should live |
 | `teach` | An explanation at your pace, with a small diagram when a picture is faster |

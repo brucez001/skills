@@ -1,4 +1,4 @@
 interface:
-  display_name: "bstack:comment-review"
+  display_name: "bstack:lean-comment"
 policy:
   allow_implicit_invocation: false
