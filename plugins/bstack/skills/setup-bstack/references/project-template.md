@@ -44,7 +44,7 @@ Where long-task run records and handoffs go.
 - **Check** is a short name such as `Lint` or `Web journey`.
 - **Command** is the exact entry point from the repository, with its arguments as the repository writes them. Never write a command you did not find. When a row is real but its command is not obvious, write `ask` and list it in the report.
 - **Proof kind** is one of the kinds below.
-- **Required when** names the change that owes the check, in a few words. Use what CI enforces as the evidence. A `formal` row names the files its verify skill covers.
+- **Required when** names the change that owes the check, in a few words. Use what CI enforces as the evidence. A `formal` row names the files its verify skill covers. A journey row from a verify skill names the surfaces its feature covers.
 
 | Proof kind | Meaning |
 | --- | --- |

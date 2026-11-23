@@ -26,7 +26,7 @@ Read, do not run.
 - CI: `.github/workflows/`, `.buildkite/`, `.circleci/`, `.gitlab-ci.yml`. Note which commands CI runs on every PR.
 - Pull request template: `.github/pull_request_template.md`, `.github/PULL_REQUEST_TEMPLATE/`.
 - Docs and instructions: `AGENTS.md`, `CLAUDE.md`, `CONTRIBUTING`, architecture, design and style docs, release and delivery docs, `CODEOWNERS`.
-- Project skills: `.agents/skills/` and `.claude/skills/`. Note any skill named `*review*` or `*pr*`, and any skill that runs a model checker, prover or verifier against named code. Each check such a skill runs is a `formal` row.
+- Project skills: `.agents/skills/` and `.claude/skills/`. Note any skill named `*review*` or `*pr*`, any skill that runs a model checker, prover or verifier against named code, and any `verify-*` skill that drives the app. Each check a formal skill runs is a `formal` row. Each journey a driving skill runs is a `browser`, `device`, `integration` or `fake` row.
 
 If `.agents/bstack/project.md` already exists, read it first. Keep what Bruce wrote and change only what the repository no longer supports.
 
@@ -40,7 +40,7 @@ Use [references/project-template.md](references/project-template.md). It holds t
 
 - Write only the sections the repository gives you something for.
 - Every command in the Verification map must exist in the repository. Mark a real check whose command you cannot find as `ask` and list it in the report.
-- Pick each row's proof kind from the template's table. Use CI as the evidence for "Required when", and the covered files for a `formal` row.
+- Pick each row's proof kind from the template's table. Use CI as the evidence for "Required when", the covered files for a `formal` row, and the covered surfaces for a journey row.
 - Put limits that a doc already states as a link to the doc and a few words.
 - Do not run the checks to prove them. Bruce reads the table.
 

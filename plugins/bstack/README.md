@@ -15,6 +15,7 @@ Invoke a skill by name: `$bstack:<name>` in Codex, `/bstack:<name>` in Claude Co
 | `lean-comment` | Moving what comments say into names, structure, checks and commit messages, and cutting the rest |
 | `lean-test` | Cutting low-return tests, making valuable flaky ones deterministic, and adding a test only where a real regression could escape |
 | `formal-verification` | Proving one promise where tests rarely reach the case that breaks it, such as event order, retries or a state machine. It leaves a project skill that rechecks the promise. Run again, it brings that check back in line after the code moves. |
+| `journey-verification` | A scripted way to launch the app, drive it as a user would and keep the evidence, with a map of its features. Run again, it rechecks every feature from source and live. |
 | `architect` | Types, signatures and module shape before code |
 | `how` | How a subsystem works, and where code should live |
 | `teach` | An explanation at your pace, with a small diagram when a picture is faster |

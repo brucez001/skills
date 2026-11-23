@@ -109,7 +109,7 @@ Pick checks from the Verification map in `.agents/bstack/project.md`, keyed by t
 
 Trust a check over a reviewer's judgment, yours included. Where a broken promise would harm users and tests rarely reach the case that breaks it, such as event order, retries, or a state machine, a `formal` check settles what review cannot. When a project verify skill covers code the change touches, its check is owed, with or without a map row. Run it by following that skill. A pass counts only once the verification describes the changed code. When no skill covers such code, name the gap and suggest `$bstack:formal-verification`.
 
-A build or a confident agent report is not a customer journey. Before substantial implementation, check that the verification path is usable: the target surface, the runtime, the test data. Inspect availability without starting services or changing shared state. Name a gap early and keep going on independent work. Re-run the affected checks after edits, rebases, and integration changes.
+A build or a confident agent report is not a customer journey. Before substantial implementation, check that the verification path is usable: the target surface, the runtime, the test data. Inspect availability without starting services or changing shared state. When a project verify skill drives the surface, take the live checks from its feature map. When neither a verify skill nor a Verification map row can drive it, name the gap and suggest `$bstack:journey-verification`. Name a gap early and keep going on independent work. Re-run the affected checks after edits, rebases, and integration changes.
 
 "Inconclusive", skipped, stale, or wrong-surface evidence is not a pass. Say so.
 
