@@ -48,3 +48,5 @@ After a version bump, run `codex plugin marketplace upgrade` and then `codex plu
 | --- | --- |
 | [pstack](https://github.com/cursor/plugins/tree/main/pstack) | Lauren Tan's engineering workflow for Cursor and Claude Code, and the base bstack adapts |
 | [emilkowalski/skills](https://github.com/emilkowalski/skills) | Emil Kowalski's skills for UI design, animation and interaction |
+| [hallmark](https://github.com/nutlope/hallmark) | Hassan El Mghari's design skill that builds pages from fifty themes and checks them in a browser for tells of AI-generated design |
+| [taste-skill](https://github.com/leonxlnx/taste-skill) | Leon Lin's design skill for company websites, with art direction, real photographs and a browser check |
