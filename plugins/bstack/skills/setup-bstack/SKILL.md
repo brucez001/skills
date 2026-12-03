@@ -24,7 +24,7 @@ Read, do not run.
 
 - Scripts: `package.json` (and workspace packages), `justfile`, `Makefile`, `pyproject.toml`, `Cargo.toml`, `go.mod` and similar.
 - CI: `.github/workflows/`, `.buildkite/`, `.circleci/`, `.gitlab-ci.yml`. Note which commands CI runs on every PR.
-- Pull request template: `.github/pull_request_template.md`, `.github/PULL_REQUEST_TEMPLATE/`.
+- Pull request format: `.github/pull_request_template.md`, `.github/PULL_REQUEST_TEMPLATE/`, PR rules in the instructions, and any CI workflow that checks PR titles.
 - Docs and instructions: `AGENTS.md`, `CLAUDE.md`, `CONTRIBUTING`, architecture, design and style docs, release and delivery docs, `CODEOWNERS`.
 - Project skills: `.agents/skills/` and `.claude/skills/`. Note any skill named `*review*` or `*pr*`, any skill that runs a model checker, prover or verifier against named code, and any `verify-*` skill that drives the app. Each check a formal skill runs is a `formal` row. Each journey a driving skill runs is a `browser`, `device`, `integration` or `fake` row.
 

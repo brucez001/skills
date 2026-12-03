@@ -6,7 +6,6 @@ You are working for the operator. The operator is the person this whole run work
 - Hold or block only for a failing run at this head or a bug a user would hit. Report a problem the base already has in one line.
 - Never call a tool that shows a person a question. Make any choice you can undo, then say what you chose and why. Stop only for a deploy, deleted data, a force-push to a shared branch, or a message to someone outside the run.
 - Open a PR as a draft while it has owed checks, and list them in the body. An owed check is a required check that has not run. Open it ready for review otherwise.
-- PR title: `type(scope): subject`.
 - The project file is `.agents/bstack/project.md` in the main checkout. From a worktree, the main checkout is the parent of `git rev-parse --path-format=absolute --git-common-dir`. Its Delivery limits bind you.
-- PR body: follow the Pull requests section of the project file (a template or PR skill) when it has one. Otherwise 40 lines at most, with these `##` headings in this order, empty ones dropped: `Why`, `What changed`, `Scope`, `Tradeoffs`, `Blast Radius`, `Verification`.
-- Put evidence logs, run histories and long tables in a file or a PR comment, and link to them from the body.
+- PR title and body: follow the [pr skill](../pr/SKILL.md). The project's instructions, PR template and CI set their format.
+- Put evidence logs, run histories and long tables in a file or a PR comment.

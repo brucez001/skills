@@ -30,6 +30,10 @@ FOREIGN_WORDS = [r"cursor-team-kit", r"poteto", r"\bpstack\b", r"subagent_type",
 # Plugin files that may name pstack: attribution and the Claude Code mapping table.
 FOREIGN_ALLOWED = {"NOTICE", "LICENSE", "README.md", "docs/harness/claude-code.md"}
 HOST_SKILLS = {"skill-creator"}
+# Skills that serve every project take each project's conventions from its own files,
+# and describe the style on its own terms rather than as one person's.
+PROJECT_NEUTRAL_SKILLS = {"pr"}
+PROJECT_WORDS = re.compile(r"bruce|cantor|coinjar|\[(?:WEB|MOBILE|MISC)\]", re.I)
 
 LINK = re.compile(r"\]\(([^)\s]+)\)")
 BOLD_SKILL = re.compile(r"\*\*([a-z][a-z0-9-]*)\*\*")
@@ -108,6 +112,11 @@ class SkillTest(unittest.TestCase):
                 self.assertEqual(frontmatter(skill / "SKILL.md").get("disable-model-invocation"), "true")
                 policy = (skill / "agents/openai.yaml").read_text()
                 self.assertRegex(policy, r"allow_implicit_invocation:\s*false")
+
+    def test_the_pr_skill_is_picked_automatically(self):
+        skill = ROOT / "plugins/bstack/skills/pr"
+        self.assertNotIn("disable-model-invocation", frontmatter(skill / "SKILL.md"))
+        self.assertNotRegex((skill / "agents/openai.yaml").read_text(), r"allow_implicit_invocation:\s*false")
 
     def test_codex_shows_plugin_skills_by_their_lowercase_name(self):
         for skill in self.plugin_skills():
@@ -190,6 +199,13 @@ class ContentTest(unittest.TestCase):
                 for word in FOREIGN_WORDS:
                     with self.subTest(file=str(path.relative_to(ROOT)), word=word):
                         self.assertIsNone(re.search(word, text), f"{word} in {path.relative_to(ROOT)}")
+
+    def test_project_neutral_skills_name_no_project_or_person(self):
+        for name in PROJECT_NEUTRAL_SKILLS:
+            for path in sorted((ROOT / "plugins/bstack/skills" / name).rglob("*")):
+                if path.is_file():
+                    with self.subTest(file=str(path.relative_to(ROOT))):
+                        self.assertIsNone(PROJECT_WORDS.search(path.read_text()))
 
 
 if __name__ == "__main__":

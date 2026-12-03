@@ -1,0 +1,250 @@
+---
+name: pr
+description: Write a pull request title and description that are short and focused on what the reviewer needs, with screenshots or a diagram where they explain faster than prose. Use when opening a PR, or writing or rewriting a PR's title or description.
+metadata:
+  internal: "true"
+---
+
+# PR
+
+A reviewer reads the description to learn why the change exists, what to look
+at and what the diff won't tell them. The diff, CI and the commits show the
+rest. Agent drafts run three to five times longer than the descriptions that
+merge, and get cut back by hand. Write the version that merges.
+
+Most merged descriptions are two to six lines of prose, about 300 to
+500 characters before media, plus screenshots or a video. Length is earned by
+what other developers must know, not by diff size. A 3,000-line refactor can
+be one sentence and a video. A new convention that every screen must follow
+gets a full explanation. A change to a flow or lifecycle gets one small
+diagram in place of the paragraph that would describe it.
+
+[references/examples.md](references/examples.md) has merged descriptions
+for each kind of PR, plus two drafts set beside the version that merged. Read it
+before your first draft in a session.
+
+## The project's format
+
+This skill decides how a description reads. The project decides the format,
+which covers the title prefix or type, required sections, how tickets are
+linked and where images are hosted. Take it from the project's instructions
+file, its PR template, any CI check on titles and the Pull requests section of
+`.agents/bstack/project.md`. When that section names a project PR skill,
+its rules replace this skill's.
+
+Fill a template's sections the way this skill writes a body, and drop optional
+sections that would be empty.
+
+## Title
+
+After any prefix or type the project sets, write an imperative, sentence-case
+phrase that names the outcome or the component rather than the mechanism.
+
+- `Fix stale account valuation after trades`
+- `Load token icons in one batch`
+- `Restyle Switch and add RadioGroup`
+
+When the prefix names where the change lands, such as a platform, package or
+service, pick it by where the behaviour changes, not where the file lives.
+
+## Body
+
+Open with one or two plain sentences on what changed or what was broken, in
+user terms where there is a user-visible effect. Then add only what applies.
+
+- **Bug with a non-obvious cause.** `Issue` (the symptom with a concrete
+  example), `Cause` (one to three sentences) and `Fix` (what changed, at the
+  level a reviewer checks), as headings or bold labels. `Issue` can be the
+  opening. An obvious bug needs only the opening sentence.
+- **Design-system or component work.** One or two sentences and the design
+  link. The screenshots or video carry the rest. Fold the component's own
+  changes and its adoption into those sentences, as in "Adds `TabTrack` ...
+  and moves the trade and bundle tab bars onto it." Don't list variants,
+  sizes, animation details, keyboard or accessibility behaviour, or removed
+  internals, because Storybook and the diff show them. Use bullets only for
+  effects outside the component, such as a changed default other screens
+  inherit or another screen that now behaves differently. A +636/−213
+  `TabTrack` PR merged as one sentence and two videos.
+- **Something other developers will now use or follow**, such as a
+  convention, hook, tracking API, guardrail or data source. Say how to use it
+  and give the rule. This is where a longer body, a code snippet or a small
+  diagram is justified.
+- **Flow or lifecycle change**, such as sign-in, payments, startup, sync,
+  push or app lock. Write the opening sentence and one diagram when the change
+  passes the test in [Visuals](#visuals), then add only what the diagram
+  can't show.
+- **Upgrade or migration.** The API changes that affect other call sites.
+
+Include these whenever they exist.
+
+- Ticket links near the top in the project's format, plus the design file,
+  bug report, upstream issue or related PR a reviewer would open.
+- Screenshots or a video for anything visible. Don't explain how the media
+  was captured or hosted. [Screenshots](#screenshots) says when to capture
+  them yourself and how to lay out a before and after.
+- Merge-order constraints in one `> [!IMPORTANT]` callout near the top, such
+  as `Stacked on #1211. Merge that first.` Use a `## Before merging` section
+  instead when there are several steps, such as a PR in another repository
+  plus content to publish.
+- Setup a reviewer can't guess, such as a feature flag to enable or an admin
+  page that approves a request. Don't write a generic test plan.
+- Library patches. Say what each patch changes, why, and when it can be
+  removed.
+- Behaviour changes the title doesn't suggest, in one line each.
+- Small unrelated fixes, after `---` in one line each, such as "Also fixed
+  ...".
+- On a draft, the required checks that haven't run, under `## Owed checks`
+  with one line each. Delete the section when the PR is marked ready.
+
+Use headings only when the body has distinct parts. Small PRs have none.
+
+## Visuals
+
+Choose a visual by what the reviewer must check, and let it replace the prose
+that described the same thing. Most PRs need one visual or none.
+
+| The change | Visual |
+| --- | --- |
+| Existing UI looks different | Before and after screenshots, side by side |
+| New UI | Screenshots of the state the change adds |
+| A new interaction, gesture or animation | A video |
+| UI code changes but nothing looks different | One line: "No visual change." |
+| A flow across the client, the backend, native code or a third party | Mermaid `sequenceDiagram` |
+| States and transitions, such as a lock, startup or retry lifecycle | Mermaid `stateDiagram-v2` |
+| Where data comes from, or which modules call which | Mermaid `flowchart LR` |
+| One section of code carries the risk | A permalink to those lines, with one sentence on what to check |
+| A large PR where reading order matters | `Where to start` steps |
+
+Diagrams:
+
+- Draw one only when the change spans three or more parties, adds or changes
+  states, or moves where data comes from. Don't diagram a screen-to-screen
+  flow (use a video), a single component, or a cause that fits in a sentence.
+- Use one diagram per PR, or a before-and-after pair when the shape itself
+  changed. Keep to about six participants or eight nodes, showing the path the
+  reviewer must confirm rather than every branch.
+- Build it from code you have read. Every arrow must exist in the diff or in
+  the code it calls. Mark what the PR adds or removes in the label, such as
+  `(new)`, not with colour, because GitHub renders it in light and dark
+  themes.
+- Write it as Mermaid in the body, not as an image. GitHub renders it and it
+  stays editable.
+- Delete the sentences and bullets the diagram now shows.
+
+`Where to start` is for a PR of more than about ten non-generated files whose
+order isn't obvious. List three to five steps in dependency order (the new
+contract or mechanism, its first consumer, then the wiring), each with a
+clause on why it comes there. Then name what can be skimmed, such as generated
+code, the lockfile or a rename. Name symbols, not every file.
+
+Never put the problem, the fix or anything a reviewer must act on inside
+`<details>`, because reviewers skip collapsed text. Use it only for evidence
+some reviewers will want, such as the crash log behind a fix, and never to
+keep something from [Leave out](#leave-out).
+
+[references/visuals.md](references/visuals.md) has the Markdown for each
+visual, Mermaid syntax that renders reliably, and an example body. Read it
+before adding a diagram, a before-and-after table or a permalink.
+
+## Leave out
+
+Cut these from every draft:
+
+- Check results such as lint, typecheck, static analysis and unit test
+  counts. CI reports them. Leave out local environment trouble such as a
+  missing linter, a registry 401 or absent codegen.
+- Validation transcripts. Add one verification line only for a fix that
+  depends on a device, OS or browser CI doesn't cover. Say where and what:
+  "Verified on an API 37 emulator: the header is 56dp below the status bar."
+  For UI work, the media is the evidence.
+- File paths, per-file or per-platform change lists, and lists of tests or
+  specs added or updated. A permalink to the risky lines is the exception.
+- Token values, pixel sizes, thresholds, constant names, spring settings and
+  before-and-after value tables, unless the value is the decision a reviewer
+  must approve.
+- Before-and-after copy. Use a screenshot or "Update copy".
+- `Notes`, `Open questions`, `Scope`, `Not included`, `Follow-ups` and
+  `Known issues` sections. Ask the user about a real open question instead of
+  posting it. Keep a one-line out-of-scope note only when a reviewer would
+  otherwise ask for that work.
+- "No X changes" or "Y is unchanged", unless a reviewer would reasonably
+  assume otherwise. UI code with no visible change is one such case.
+- The investigation story: bisects, diagnostic commits, temporary harnesses,
+  released backends and statements that no production data was touched.
+- Rationale repeated across a summary and a why, and comparisons with other
+  apps.
+- Test-plan checkboxes.
+- Decoration: emoji, badges, colour-coded diagrams, and tables of things that
+  aren't being compared.
+- Agent footers and trailers such as `_Created with Jarvis Code._`,
+  `Generated with Claude Code` and co-author lines.
+
+## Screenshots
+
+For UI work, take the screenshot yourself when that's easy, and put it in the
+body. It's easy when the surface already runs, such as a booted simulator or
+emulator with the app, a local dev server or Storybook. Don't start dev
+servers, seed data or rebuild the app just for a screenshot. When it isn't
+easy, follow the final-pass rule below.
+
+- Show the state the change adds, such as the sheet or modal open over its
+  screen, not just the screen it starts from. Use the asset or flow the user
+  names.
+- For a change to existing UI, put the before and after in one table row.
+  Capture both on the same device, theme and scroll position so they are the
+  same height, because GitHub centres a shorter image in its cell. Use a
+  before shot you already have, such as the ticket's screenshot or a running
+  copy of the base branch. Otherwise, show the after alone.
+- When showing several states, name each row `Screen › state`, such as
+  `Checkout › Review, dark`. Add a dark row only when the change depends on
+  the theme.
+- Drive the surface the way the project's verification map or verify skill
+  does. Don't commit a flow written only for the screenshot.
+- Leave the account as you found it. Back out of the flow, for example by
+  tapping cancel or keep, rather than confirming an order or a replacement.
+- Look at the image before posting it.
+- Host images where the project's instructions say. Otherwise put them on
+  their own branch, not the PR branch, and link them by commit so the link
+  survives the branch being deleted. Push only when you are creating or
+  editing the PR. Each push is a new root commit, so give it a new branch
+  name rather than pushing over an earlier one:
+
+  ```bash
+  blob=$(git hash-object -w shot.png)
+  tree=$(printf '100644 blob %s\tshot.png\n' "$blob" | git mktree)
+  commit=$(git commit-tree "$tree" -m "Add screenshot for PR <n>")
+  git push origin "${commit}:refs/heads/<user>/<topic>-pr-assets-${commit:0:7}"
+  ```
+
+  Then embed it with `<img width="300" alt="<what it shows>"
+  src="https://<host>/<owner>/<repo>/blob/<commit>/shot.png?raw=true" />`.
+  Phone screenshots are `width="300"`. Put the image after the opening
+  sentences.
+
+## Voice
+
+- Write in plain present tense: "Adds", "Fixes" or "Brings X in line with
+  the design system."
+- Put component, prop, function and flag names in backticks. Use names a
+  reviewer will search for in the diff.
+- Use British or Australian spelling, as in localise, colour, behaviour and
+  standardise.
+
+## Final pass and posting
+
+Delete every sentence that wouldn't change what the reviewer checks or how
+they test it. If a body for an ordinary change runs past about eight lines of
+prose, cut it again.
+
+If the body has a diagram, check each arrow against the code once more, and
+delete any prose that repeats it.
+
+For a visible change without media, don't put placeholders in the body. Tell
+the user in your reply that a screenshot or video would help, and why you
+couldn't capture one.
+
+Create or edit the PR only when the user asked or a playbook step opens it.
+`gh pr` run from the checkout uses the remote's host. Elsewhere, pass
+`--repo <host>/<owner>/<repo>`. `gh api` doesn't read the remote, so pass
+`--hostname <host>` for any host but the default. Pass the body with
+`--body-file` so the Markdown stays intact.

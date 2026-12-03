@@ -14,6 +14,7 @@ Invoke a skill by name: `$bstack:<name>` in Codex, `/bstack:<name>` in Claude Co
 | `review` | Adversarial review of a diff, branch, range, PR or design. Findings count only when a run proves them. |
 | `lean-comment` | Moving what comments say into names, structure, checks and commit messages, and cutting the rest |
 | `lean-test` | Cutting low-return tests, making valuable flaky ones deterministic, and adding a test only where a real regression could escape |
+| `pr` | A PR title and description a reviewer can read in a minute, with screenshots or a diagram where they beat prose. Picked automatically. The project's instructions, PR template and CI set the format. |
 | `formal-verification` | Proving one promise where tests rarely reach the case that breaks it, such as event order, retries or a state machine. It leaves a project skill that rechecks the promise. Run again, it brings that check back in line after the code moves. |
 | `journey-verification` | A scripted way to launch the app, drive it as a user would and keep the evidence, with a map of its features. Run again, it rechecks every feature from source and live. |
 | `architect` | Types, signatures and module shape before code |
@@ -29,7 +30,7 @@ Invoke a skill by name: `$bstack:<name>` in Codex, `/bstack:<name>` in Claude Co
 ## Start in a project
 
 1. Make sure the instructions name a model per role. Codex reads `AGENTS.md`, and Claude Code reads `CLAUDE.md`. The roles are implementation, read-heavy exploration, primary review, second-opinion review and architecture. A role with no model runs on the chat's model.
-2. Run `$bstack:setup-bstack`. It writes `.agents/bstack/project.md`, which points at what the project already owns: its checks as a verification map, review angles or a project review skill, delivery limits, the PR template and where run records go.
+2. Run `$bstack:setup-bstack`. It writes `.agents/bstack/project.md`, which points at what the project already owns: its checks as a verification map, review angles or a project review skill, delivery limits, where the PR format is set and where run records go.
 3. Run `$bstack:mem-setup`. It shows a plan, then creates `.agents/memory/` or imports an existing memory without renumbering.
 
 ## Memory

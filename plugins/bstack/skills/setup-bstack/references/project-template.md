@@ -22,7 +22,7 @@ Review angles for this codebase, or the project review skill that `review` hands
 Limits such as "never merge", the target branch, who lands PRs.
 
 ## Pull requests
-PR template path or PR skill.
+Where the PR format is set: the template, the instructions that set the title, a CI title check. Add what no file says yet, such as when each title prefix applies.
 
 ## Records
 Where long-task run records and handoffs go.
@@ -36,7 +36,7 @@ Where long-task run records and handoffs go.
 | Verification map | One row per check a change can owe. | `package.json` scripts, `justfile`, `Makefile`, `pyproject.toml`, the commands CI runs, and the checks a project verify skill runs |
 | Review | Angles worth a reviewer's time here, as a short list, or the path of the project's review skill. | A skill named `*review*` under `.agents/skills/` or `.claude/skills/`, `CODEOWNERS`, review notes in the docs |
 | Delivery | Limits on what an agent may do with the result. | Release docs, branch rules, instructions that name who merges |
-| Pull requests | The template path, or the PR skill. | `.github/pull_request_template.md`, `.github/PULL_REQUEST_TEMPLATE/`, a skill named `*pr*` |
+| Pull requests | Where the PR format is set, which the **pr** skill follows. A project PR skill replaces **pr**. | `.github/pull_request_template.md`, `.github/PULL_REQUEST_TEMPLATE/`, PR rules in `AGENTS.md`, a workflow that checks PR titles, a skill named `*pr*` |
 | Records | Where run records and handoffs go. | An existing records folder, else leave the section out |
 
 ## Verification rows

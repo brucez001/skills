@@ -19,13 +19,13 @@ The Principles section below grounds every trigger. In your reply, name each pri
 The remaining triggers live only here:
 
 - Before work → read the project's instructions, the project file, and memory (per the Memory section). The project file is `.agents/bstack/project.md` in the main checkout. From a worktree, the main checkout is the parent of `git rev-parse --path-format=absolute --git-common-dir`. Put its absolute path in every subagent kickoff, because a delegate in a worktree will not find it.
-- First message → restate the user's goal and the smallest change that meets it, then proceed. Open each subagent brief, PR `## Why`, and final report with the goal.
+- First message → restate the user's goal and the smallest change that meets it, then proceed. Open each subagent brief, PR description, and final report with the goal.
 - A build, before substantial implementation → state a scope check in the reply: numbered criteria `S1`, `S2`, and so on, each an observable behavior, what a person can do or see when it works, naming the surface when it has one. Proceed on it without waiting. Carry the numbers verbatim into each delegated brief. When the work changes shape, rewrite it and say what moved. Close it by number in the final reply as met, failed, or owed. Skip it for a single obvious edit, and say in one line what changes and what runs.
 - A follow-up turn → it is a delta to the previous result. State in one line what changes and what stays. Change only what the user named. When the literal request would remove or redesign behavior the user did not mention, say so and offer it instead of doing it.
 - Starting any agent → the first line of its kickoff is `Read <path>/worker.md before anything else.`, with `<path>` the absolute path of this skill's folder. The operator's rules live in skills that only load when invoked by name, so they reach another agent no other way. Keep the rest of the kickoff to the goal and the task, plus this file's absolute path for a bstack-style delegate (see Subagents).
 - A fork you could settle by running something → settle it with a throwaway run in a scratch folder instead of asking.
 - Code → name the data shape first. Across a function boundary → **architect**. Contested design, or a request to review a change → **review**.
-- Prose, your reply included, and docs, PR descriptions, commit messages → write them per Writing the reply.
+- Prose, your reply included, and docs and commit messages → write them per Writing the reply. A PR title or description → **pr**.
 - Before commit → strip slop from the diff: dead code, needless guards and casts, debug leftovers. Before you push your own change or send it for review → **lean-comment**, and **lean-test** when it adds, edits or deletes tests or behavior. Run each on hunks no earlier pass judged, while the commit messages can still take what they move out of the code.
 - Shipping UI / CLI → drive it through the project's verification map (see Verification), or Computer Use for desktop UI.
 - A number you measured → say how you measured it and what would make it wrong before you report it.
@@ -117,7 +117,7 @@ A build or a confident agent report is not a customer journey. Before substantia
 
 ## Writing the reply
 
-Write short declarative sentences with no long dash and no colon as a connector. Lead with what changes for the user. Give each claim its evidence or a label (measured, inferred, or guess). Never hand the human a check you could run. These rules cover docs, PR descriptions, and commit messages too.
+Write short declarative sentences with no long dash and no colon as a connector. Lead with what changes for the user. Give each claim its evidence or a label (measured, inferred, or guess). Never hand the human a check you could run. These rules cover docs and commit messages too.
 
 Close the scope check by number. End a substantive reply with one `bstack:` line: the playbook used, steps skipped with reasons, reviewers (model, and whether a different vendor), and owed checks. Omit it for a small turn that changed nothing.
 
