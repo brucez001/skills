@@ -1,4 +1,4 @@
-# agent-skills
+# skills
 
 This repository holds Bruce's standalone skills under `skills/<name>/` and plugins under `plugins/<name>/`. Each plugin installs in both Codex and Claude Code and keeps its bundled skills in its own `skills/` folder.
 

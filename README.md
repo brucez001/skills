@@ -1,4 +1,4 @@
-# agent-skills
+# skills
 
 Bruce's standalone skills and plugins for Codex and Claude Code.
 
@@ -10,24 +10,22 @@ Bruce's standalone skills and plugins for Codex and Claude Code.
 ## Install a skill
 
 ```bash
-npx skills@latest add brucez001/agent-skills
+npx skills@latest add brucez001/skills
 ```
 
 The picker lists the standalone skills. Plugins are not listed; install them below. Add `-g` to install for every project.
 
 ```bash
-npx skills@latest add brucez001/agent-skills --list                 # List the skills
-npx skills@latest add brucez001/agent-skills --skill ask-claude -g  # Install one skill without the picker
+npx skills@latest add brucez001/skills --list                 # List the skills
+npx skills@latest add brucez001/skills --skill ask-claude -g  # Install one skill without the picker
 ```
 
 ## Install a plugin
 
-The marketplace is named `agent-plugins` because Claude Code reserves `agent-skills` for Anthropic.
-
 ### Claude Code
 
 ```bash
-claude plugin marketplace add brucez001/agent-skills
+claude plugin marketplace add brucez001/skills
 claude plugin install bstack@agent-plugins
 ```
 
@@ -36,7 +34,7 @@ After a version bump, run `claude plugin marketplace update agent-plugins` and t
 ### Codex
 
 ```bash
-codex plugin marketplace add brucez001/agent-skills
+codex plugin marketplace add brucez001/skills
 codex plugin add bstack@agent-plugins
 ```
 
