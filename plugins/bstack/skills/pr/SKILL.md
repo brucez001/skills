@@ -154,9 +154,9 @@ Cut these from every draft:
   counts. CI reports them. Leave out local environment trouble such as a
   missing linter, a registry 401 or absent codegen.
 - Validation transcripts. Add one verification line only for a fix that
-  depends on a device, OS or browser CI doesn't cover. Say where and what:
-  "Verified on an API 37 emulator: the header is 56dp below the status bar."
-  For UI work, the media is the evidence.
+  depends on a device, OS, browser or live service CI doesn't cover. Say where
+  and what: "Verified on an API 37 emulator: the header is 56dp below the
+  status bar." For UI work, the media is the evidence.
 - File paths, per-file or per-platform change lists, and lists of tests or
   specs added or updated. A permalink to the risky lines is the exception.
 - Token values, pixel sizes, thresholds, constant names, spring settings and
@@ -181,11 +181,17 @@ Cut these from every draft:
 
 ## Screenshots
 
-For UI work, take the screenshot yourself when that's easy, and put it in the
-body. It's easy when the surface already runs, such as a booted simulator or
-emulator with the app, a local dev server or Storybook. Don't start dev
-servers, seed data or rebuild the app just for a screenshot. When it isn't
-easy, follow the final-pass rule below.
+Start from the evidence the work already captured. When a browser or device
+check, a project verify skill or Computer Use saved screenshots or a recording
+of the change, attach the ones that show the state the change adds. Use only
+evidence taken after the last edit to what it shows, and skip any that shows a
+secret or a real person's data.
+
+For anything that evidence doesn't show, take the screenshot yourself when
+that's easy, and put it in the body. It's easy when the surface already runs,
+such as a booted simulator or emulator with the app, a local dev server or
+Storybook. Don't start dev servers, seed data or rebuild the app just for a
+screenshot. When it isn't easy, follow the final-pass rule below.
 
 - Show the state the change adds, such as the sheet or modal open over its
   screen, not just the screen it starts from. Use the asset or flow the user
@@ -220,6 +226,9 @@ easy, follow the final-pass rule below.
   src="https://<host>/<owner>/<repo>/blob/<commit>/shot.png?raw=true" />`.
   Phone screenshots are `width="300"`. Put the image after the opening
   sentences.
+- GitHub reliably plays only videos uploaded through its web editor. For a
+  recording, give the user its local path in your reply so they can drag it
+  into the PR.
 
 ## Voice
 
@@ -238,6 +247,11 @@ prose, cut it again.
 
 If the body has a diagram, check each arrow against the code once more, and
 delete any prose that repeats it.
+
+Check the body against the verification that ran, whether you are writing a
+new body or editing one already posted. When the body lacks them, add the
+media a check captured and the one verification line earned by a check CI
+doesn't cover.
 
 For a visible change without media, don't put placeholders in the body. Tell
 the user in your reply that a screenshot or video would help, and why you
