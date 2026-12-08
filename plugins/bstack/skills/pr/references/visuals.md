@@ -146,6 +146,8 @@ Use one or two, never one per file.
 
 ## Where to start
 
+This goes at the top of `## Changes`.
+
 ```markdown
 ### Where to start
 1. `<new hook or type>`: everything else calls it, so its contract comes first.
@@ -156,6 +158,8 @@ Skim the generated code and the `<old>` → `<new>` rename.
 ```
 
 ## Callout and collapsed evidence
+
+The callout goes above `## Summary`.
 
 ```markdown
 > [!IMPORTANT]
@@ -184,10 +188,15 @@ This is a passkey payment PR (`Support passkey payment approval`) rewritten
 from facts in its own description. It didn't merge in this form.
 
 ````markdown
+## Summary
 Payments whose challenge offers a passkey now try it first, without the verification sheet. If the passkey is cancelled or fails, the sheet opens so another method can be chosen. Sign-in passkeys are unchanged.
 
 Supports acme/backend#9167 and [ABC-2853](<url>).
 
+## Screenshots
+<video>
+
+## Changes
 ```mermaid
 sequenceDiagram
   actor User
@@ -207,8 +216,6 @@ sequenceDiagram
 The part to check is the stale-state handling: a dismissed sheet, an abandoned send or a replaced session must not complete the transfer.
 
 https://<host>/<owner>/<repo>/blob/<commit>/<path>#L<start>-L<end>
-
-<video>
 ````
 
 The diagram replaces the bullets that described the flow. The permalink

@@ -1,6 +1,6 @@
 ---
 name: pr
-description: Write a pull request title and description that are short and focused on what the reviewer needs, with screenshots or a diagram where they explain faster than prose. Use when opening a PR, or writing or rewriting a PR's title or description.
+description: Write a pull request title and a short description in fixed headed sections, such as Summary and Changes, focused on what the reviewer needs, with screenshots or a diagram where they explain faster than prose. Use when opening a PR, or writing or rewriting a PR's title or description.
 metadata:
   internal: "true"
 ---
@@ -12,16 +12,18 @@ at and what the diff won't tell them. The diff, CI and the commits show the
 rest. Agent drafts run three to five times longer than the descriptions that
 merge, and get cut back by hand. Write the version that merges.
 
+Every body uses the same headed sections, so a reviewer knows where to look.
 Most merged descriptions are two to six lines of prose, about 300 to
-500 characters before media, plus screenshots or a video. Length is earned by
-what other developers must know, not by diff size. A 3,000-line refactor can
-be one sentence and a video. A new convention that every screen must follow
-gets a full explanation. A change to a flow or lifecycle gets one small
-diagram in place of the paragraph that would describe it.
+500 characters before headings and media, plus screenshots or a video. Length
+is earned by what other developers must know, not by diff size. A 3,000-line
+refactor can be a summary sentence, one change and a video. A new convention
+that every screen must follow gets a full explanation. A change to a flow or
+lifecycle gets one small diagram in place of the paragraph that would describe
+it.
 
 [references/examples.md](references/examples.md) has merged descriptions
-for each kind of PR, plus two drafts set beside the version that merged. Read it
-before your first draft in a session.
+for each kind of PR set in these sections, plus two drafts set beside the
+version that merged. Read it before your first draft in a session.
 
 ## The project's format
 
@@ -32,8 +34,10 @@ file, its PR template, any CI check on titles and the Pull requests section of
 `.agents/bstack/project.md`. When that section names a project PR skill,
 its rules replace this skill's.
 
-Fill a template's sections the way this skill writes a body, and drop optional
-sections that would be empty.
+When the project sets its own sections, use its headings in place of the ones
+in [Body](#body), fill each the way this skill writes the matching section,
+and drop optional sections that would be empty. When it sets none, use the
+sections in [Body](#body).
 
 ## Title
 
@@ -49,54 +53,78 @@ service, pick it by where the behaviour changes, not where the file lives.
 
 ## Body
 
-Open with one or two plain sentences on what changed or what was broken, in
-user terms where there is a user-visible effect. Then add only what applies.
+Write the body in these sections, as `##` headings with exactly these names,
+in this order. Every body has `Summary` and `Changes`. Add another section
+only when it has something in it, and never leave one empty or write "N/A" or
+"None".
 
-- **Bug with a non-obvious cause.** `Issue` (the symptom with a concrete
-  example), `Cause` (one to three sentences) and `Fix` (what changed, at the
-  level a reviewer checks), as headings or bold labels. `Issue` can be the
-  opening. An obvious bug needs only the opening sentence.
-- **Design-system or component work.** One or two sentences and the design
-  link. The screenshots or video carry the rest. Fold the component's own
-  changes and its adoption into those sentences, as in "Adds `TabTrack` ...
-  and moves the trade and bundle tab bars onto it." Don't list variants,
-  sizes, animation details, keyboard or accessibility behaviour, or removed
-  internals, because Storybook and the diff show them. Use bullets only for
-  effects outside the component, such as a changed default other screens
-  inherit or another screen that now behaves differently. A +636/−213
-  `TabTrack` PR merged as one sentence and two videos.
+```markdown
+> [!IMPORTANT]
+> Stacked on #1211. Merge that first.
+
+## Summary
+## Before merging
+## Screenshots
+## Cause
+## Changes
+## Usage
+## Testing
+## Not yet verified
+## Also fixed
+```
+
+- **Callout.** A single merge-order constraint goes in one `> [!IMPORTANT]`
+  callout above `Summary`, such as `Stacked on #1211. Merge that first.`
+- `Summary`. One or two plain sentences on what changed or what was broken,
+  in user terms where there is a user-visible effect. For a bug, give the
+  symptom with a concrete example. Then the ticket links in the project's
+  format, plus the design file, bug report, upstream issue or related PR a
+  reviewer would open.
+- `Before merging`. Several steps that must happen first, such as a PR in
+  another repository plus content to publish.
+- `Screenshots`. Screenshots or a video for anything visible, laid out as
+  [Screenshots](#screenshots) says. Don't explain how the media was captured
+  or hosted.
+- `Cause`. For a bug whose cause isn't obvious, one to three sentences on why
+  it happened. An obvious bug has no `Cause`.
+- `Changes`. What changed, at the level a reviewer checks, as short bullets,
+  or one short paragraph when the change is one idea. A small fix has one
+  line. `Summary` says what changed for the user, and `Changes` says how, so
+  don't repeat the summary here. Behaviour changes the title doesn't
+  suggest go here, one line each. So do library patches: what each patch
+  changes, why, and when it can be removed. A diagram, a permalink to the
+  risky lines and `### Where to start` go here too, as [Visuals](#visuals)
+  says.
+- `Usage`. For something other developers will now use or follow, how to use
+  it and the rule.
+- `Testing`. Setup a reviewer can't guess, such as a feature flag to enable or
+  an admin page that approves a request, and the one verification line that
+  [Leave out](#leave-out) allows for a check CI doesn't cover. Don't write a
+  generic test plan.
+- `Not yet verified`. On a draft, the required checks that haven't run, one
+  line each. Delete the section when the PR is marked ready.
+- `Also fixed`. Small unrelated fixes, one line each.
+
+Some kinds of PR lean on particular sections.
+
+- **Design-system or component work.** `Summary` is one or two sentences and
+  the design link, and `Screenshots` carries the rest. `Changes` holds the
+  component's adoption, as in "Moves the trade and bundle tab bars onto
+  `TabTrack`", and effects outside the component, such as a changed default
+  other screens inherit or another screen that now behaves differently. Don't
+  list variants, sizes, animation details, keyboard or accessibility
+  behaviour, or removed internals, because Storybook and the diff show them. A
+  +636/−213 `TabTrack` PR merged as one sentence, one adoption line and two
+  videos.
 - **Something other developers will now use or follow**, such as a
-  convention, hook, tracking API, guardrail or data source. Say how to use it
-  and give the rule. This is where a longer body, a code snippet or a small
-  diagram is justified.
+  convention, hook, tracking API, guardrail or data source. `Usage` says how
+  to use it and gives the rule. This is where a longer body, a code snippet or
+  a small diagram is justified.
 - **Flow or lifecycle change**, such as sign-in, payments, startup, sync,
-  push or app lock. Write the opening sentence and one diagram when the change
-  passes the test in [Visuals](#visuals), then add only what the diagram
-  can't show.
-- **Upgrade or migration.** The API changes that affect other call sites.
-
-Include these whenever they exist.
-
-- Ticket links near the top in the project's format, plus the design file,
-  bug report, upstream issue or related PR a reviewer would open.
-- Screenshots or a video for anything visible. Don't explain how the media
-  was captured or hosted. [Screenshots](#screenshots) says when to capture
-  them yourself and how to lay out a before and after.
-- Merge-order constraints in one `> [!IMPORTANT]` callout near the top, such
-  as `Stacked on #1211. Merge that first.` Use a `## Before merging` section
-  instead when there are several steps, such as a PR in another repository
-  plus content to publish.
-- Setup a reviewer can't guess, such as a feature flag to enable or an admin
-  page that approves a request. Don't write a generic test plan.
-- Library patches. Say what each patch changes, why, and when it can be
-  removed.
-- Behaviour changes the title doesn't suggest, in one line each.
-- Small unrelated fixes, after `---` in one line each, such as "Also fixed
-  ...".
-- On a draft, the required checks that haven't run, under `## Owed checks`
-  with one line each. Delete the section when the PR is marked ready.
-
-Use headings only when the body has distinct parts. Small PRs have none.
+  push or app lock. `Changes` opens with one diagram when the change passes
+  the test in [Visuals](#visuals), then adds only what the diagram can't show.
+- **Upgrade or migration.** `Changes` lists the API changes that affect other
+  call sites.
 
 ## Visuals
 
@@ -108,7 +136,7 @@ that described the same thing. Most PRs need one visual or none.
 | Existing UI looks different | Before and after screenshots, side by side |
 | New UI | Screenshots of the state the change adds |
 | A new interaction, gesture or animation | A video |
-| UI code changes but nothing looks different | One line: "No visual change." |
+| UI code changes but nothing looks different | One line in `Changes`: "No visual change." |
 | A flow across the client, the backend, native code or a third party | Mermaid `sequenceDiagram` |
 | States and transitions, such as a lock, startup or retry lifecycle | Mermaid `stateDiagram-v2` |
 | Where data comes from, or which modules call which | Mermaid `flowchart LR` |
@@ -127,15 +155,16 @@ Diagrams:
   the code it calls. Mark what the PR adds or removes in the label, such as
   `(new)`, not with colour, because GitHub renders it in light and dark
   themes.
-- Write it as Mermaid in the body, not as an image. GitHub renders it and it
-  stays editable.
+- Write it as Mermaid under `Changes`, not as an image. GitHub renders it and
+  it stays editable.
 - Delete the sentences and bullets the diagram now shows.
 
 `Where to start` is for a PR of more than about ten non-generated files whose
-order isn't obvious. List three to five steps in dependency order (the new
-contract or mechanism, its first consumer, then the wiring), each with a
-clause on why it comes there. Then name what can be skimmed, such as generated
-code, the lockfile or a rename. Name symbols, not every file.
+order isn't obvious. Put it as `### Where to start` at the top of `Changes`.
+List three to five steps in dependency order (the new contract or mechanism,
+its first consumer, then the wiring), each with a clause on why it comes
+there. Then name what can be skimmed, such as generated code, the lockfile or
+a rename. Name symbols, not every file.
 
 Never put the problem, the fix or anything a reviewer must act on inside
 `<details>`, because reviewers skip collapsed text. Use it only for evidence
@@ -163,10 +192,11 @@ Cut these from every draft:
   before-and-after value tables, unless the value is the decision a reviewer
   must approve.
 - Before-and-after copy. Use a screenshot or "Update copy".
-- `Notes`, `Open questions`, `Scope`, `Not included`, `Follow-ups` and
-  `Known issues` sections. Ask the user about a real open question instead of
-  posting it. Keep a one-line out-of-scope note only when a reviewer would
-  otherwise ask for that work.
+- Sections not listed in [Body](#body), such as `Why`, `Context`,
+  `Validation`, `Tests`, `Notes`, `Open questions`, `Scope`, `Not included`,
+  `Follow-ups` and `Known issues`. Ask the user about a real open question
+  instead of posting it. Keep a one-line out-of-scope note in `Changes` only
+  when a reviewer would otherwise ask for that work.
 - "No X changes" or "Y is unchanged", unless a reviewer would reasonably
   assume otherwise. UI code with no visible change is one such case.
 - The investigation story: bisects, diagnostic commits, temporary harnesses,
@@ -224,8 +254,7 @@ screenshot. When it isn't easy, follow the final-pass rule below.
 
   Then embed it with `<img width="300" alt="<what it shows>"
   src="https://<host>/<owner>/<repo>/blob/<commit>/shot.png?raw=true" />`.
-  Phone screenshots are `width="300"`. Put the image after the opening
-  sentences.
+  Phone screenshots are `width="300"`. Put images under `## Screenshots`.
 - GitHub reliably plays only videos uploaded through its web editor. For a
   recording, give the user its local path in your reply so they can drag it
   into the PR.
@@ -245,17 +274,25 @@ Delete every sentence that wouldn't change what the reviewer checks or how
 they test it. If a body for an ordinary change runs past about eight lines of
 prose, cut it again.
 
+Check the headings against [Body](#body): only the listed sections, in that
+order, with `Summary` and `Changes` present and none empty. Move a sentence
+that sits in the wrong section rather than adding a heading for it.
+
 If the body has a diagram, check each arrow against the code once more, and
 delete any prose that repeats it.
 
 Check the body against the verification that ran, whether you are writing a
 new body or editing one already posted. When the body lacks them, add the
-media a check captured and the one verification line earned by a check CI
-doesn't cover.
+media a check captured under `Screenshots`, and under `Testing` the one
+verification line earned by a check CI doesn't cover.
 
 For a visible change without media, don't put placeholders in the body. Tell
 the user in your reply that a screenshot or video would help, and why you
 couldn't capture one.
+
+When you give the user a draft rather than posting it, put the title on its
+own line, then the body in one fenced `markdown` block so both paste cleanly.
+Use a four-backtick fence when the body holds a code block or diagram.
 
 Create or edit the PR only when the user asked or a playbook step opens it.
 `gh pr` run from the checkout uses the remote's host. Elsewhere, pass

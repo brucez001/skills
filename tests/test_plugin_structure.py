@@ -34,6 +34,13 @@ HOST_SKILLS = {"skill-creator"}
 # and describe the style on its own terms rather than as one person's.
 PROJECT_NEUTRAL_SKILLS = {"pr"}
 PROJECT_WORDS = re.compile(r"bruce|cantor|coinjar|\[(?:WEB|MOBILE|MISC)\]", re.I)
+PR_SKILL = ROOT / "plugins/bstack/skills/pr"
+PR_SECTIONS = [
+    "Summary", "Before merging", "Screenshots", "Cause", "Changes",
+    "Usage", "Testing", "Not yet verified", "Also fixed",
+]
+PR_REQUIRED_SECTIONS = {"Summary", "Changes"}
+MARKDOWN_FENCE = re.compile(r"^(`{3,4})markdown\n(.*?)^\1$", re.MULTILINE | re.DOTALL)
 
 LINK = re.compile(r"\]\(([^)\s]+)\)")
 BOLD_SKILL = re.compile(r"\*\*([a-z][a-z0-9-]*)\*\*")
@@ -206,6 +213,28 @@ class ContentTest(unittest.TestCase):
                 if path.is_file():
                     with self.subTest(file=str(path.relative_to(ROOT))):
                         self.assertIsNone(PROJECT_WORDS.search(path.read_text()))
+
+    def test_the_pr_skill_lists_the_agreed_sections_in_order(self):
+        body = (PR_SKILL / "SKILL.md").read_text().split("\n## Body\n", 1)[1]
+        skeleton = MARKDOWN_FENCE.search(body).group(2)
+        self.assertEqual(re.findall(r"^## (.+)$", skeleton, re.MULTILINE), PR_SECTIONS)
+
+    def test_pr_example_bodies_follow_the_sections(self):
+        examples = (PR_SKILL / "references/examples.md").read_text()
+        visuals = (PR_SKILL / "references/visuals.md").read_text()
+        bodies = [m.group(2) for m in MARKDOWN_FENCE.finditer(examples)]
+        bodies += [m.group(2) for m in MARKDOWN_FENCE.finditer(visuals.split("\n## Example body\n", 1)[1])]
+        self.assertGreater(len(bodies), 10)
+        for body in bodies:
+            parts = re.split(r"^## (.+)\n", body, flags=re.MULTILINE)
+            headings, contents = parts[1::2], parts[2::2]
+            with self.subTest(body=body[:60]):
+                preamble = [line for line in parts[0].splitlines() if line.strip()]
+                self.assertTrue(all(line.startswith(">") for line in preamble), "only a callout may sit above Summary")
+                self.assertTrue(PR_REQUIRED_SECTIONS <= set(headings))
+                self.assertTrue(set(headings) <= set(PR_SECTIONS), headings)
+                self.assertEqual(headings, sorted(headings, key=PR_SECTIONS.index))
+                self.assertTrue(all(c.strip() for c in contents), "no empty sections")
 
 
 if __name__ == "__main__":
