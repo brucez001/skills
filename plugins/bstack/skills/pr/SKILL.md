@@ -95,8 +95,11 @@ only when it has something in it, and never leave one empty or write "N/A" or
   changes, why, and when it can be removed. A diagram, a permalink to the
   risky lines and `### Where to start` go here too, as [Visuals](#visuals)
   says.
-- `Usage`. For something other developers will now use or follow, how to use
-  it and the rule.
+- `Usage`. Only for a new tool other developers will call or run, such as a
+  hook, helper, command or script, when its name and signature don't show how
+  to use it. Say how, in a line or a short snippet. A change to an existing
+  tool, a convention, a guardrail or a new data source goes in `Changes`. Most
+  PRs have no `Usage`.
 - `Testing`. Setup a reviewer can't guess, such as a feature flag to enable or
   an admin page that approves a request, and the one verification line that
   [Leave out](#leave-out) allows for a check CI doesn't cover. Don't write a
@@ -116,10 +119,11 @@ Some kinds of PR lean on particular sections.
   behaviour, or removed internals, because Storybook and the diff show them. A
   +636/−213 `TabTrack` PR merged as one sentence, one adoption line and two
   videos.
-- **Something other developers will now use or follow**, such as a
-  convention, hook, tracking API, guardrail or data source. `Usage` says how
-  to use it and gives the rule. This is where a longer body, a code snippet or
-  a small diagram is justified.
+- **A new tool for other developers**, such as a hook, tracking API or
+  command. `Usage` says how to use it. This is where a longer body, a code
+  snippet or a small diagram is justified.
+- **A convention or guardrail other developers must follow.** `Changes`
+  states the rule and what enforces it.
 - **Flow or lifecycle change**, such as sign-in, payments, startup, sync,
   push or app lock. `Changes` opens with one diagram when the change passes
   the test in [Visuals](#visuals), then adds only what the diagram can't show.
@@ -276,7 +280,9 @@ prose, cut it again.
 
 Check the headings against [Body](#body): only the listed sections, in that
 order, with `Summary` and `Changes` present and none empty. Move a sentence
-that sits in the wrong section rather than adding a heading for it.
+that sits in the wrong section rather than adding a heading for it. Keep
+`Usage` only when the PR adds a tool whose use isn't obvious, and otherwise
+move what it says into `Changes` or cut it.
 
 If the body has a diagram, check each arrow against the code once more, and
 delete any prose that repeats it.

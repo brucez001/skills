@@ -167,9 +167,7 @@ Following acme/cms#147 (comment), indices and bundle categories now load from th
 - One request per locale returns every index keyed by `indexId`; a missing index resolves to `null`.
 - Bundle categories come back as `{ slug, title, kinds }`, so the client-side mapping is gone.
 - The CMS handles the locale fallback, so the second request is gone.
-
-## Usage
-All CMS requests, including token icons, go through `fetchCms`. It returns `null` on 404, times out after 10s, and reports other failed responses to Sentry.
+- All CMS requests, including token icons, go through `fetchCms`. It returns `null` on 404, times out after 10s, and reports other failed responses to Sentry.
 ```
 
 ## Feature behind a flag
