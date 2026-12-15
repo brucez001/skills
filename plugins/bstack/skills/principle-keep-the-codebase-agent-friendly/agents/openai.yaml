@@ -1,0 +1,4 @@
+interface:
+  display_name: "bstack:principle-keep-the-codebase-agent-friendly"
+policy:
+  allow_implicit_invocation: false

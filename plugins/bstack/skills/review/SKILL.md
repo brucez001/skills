@@ -78,7 +78,7 @@ At every depth, comments and tests get their own passes. Run the **lean-comment*
 
 ## 5. Brief the reviewers
 
-Pick angles by reading the hunks. Take them from the project file's Review section when it lists them, otherwise from the [default angles](references/angles.md). One angle per reviewer. Pair two only when they read the same code. Skip angles with nothing to bite on.
+Pick angles by reading the hunks. Take them from the project file's Review section when it lists them, otherwise from the [default angles](references/angles.md). One angle per reviewer. Pair two only when they read the same code. Skip angles with nothing to bite on. Include [Agent-friendliness](references/angles.md#agent-friendliness) whenever its opening line fits the change, also when the project lists its own angles and none covers it. It does not raise the depth. Below Panel a seated reviewer takes it as a second angle, the one pair that need not read the same code, and at Glance you check it yourself.
 
 Seat the models from the AGENTS.md model routing. Use the primary review model first and the second-opinion review model next. For Panel and Deep, alternate them across the angles so the panel spans vendors, and top up from another vendor so at least one GPT and one Claude model run. A Focused review seats the primary review model alone. A primary review that ran on the author's vendor is same-vendor review, so say so. Give each reviewer a reasoning level for the job: high for most angles, medium for a narrow angle on a small diff, xhigh only for subtle concurrency or payment logic.
 

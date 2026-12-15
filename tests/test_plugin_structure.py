@@ -46,6 +46,8 @@ LINK = re.compile(r"\]\(([^)\s]+)\)")
 BOLD_SKILL = re.compile(r"\*\*([a-z][a-z0-9-]*)\*\*")
 INVOKED_SKILL = re.compile(r"[$/]bstack:([\w-]+)")
 README_SKILL_ROW = re.compile(r"^\| `([\w-]+)` \|", re.MULTILINE)
+PRINCIPLE_INDEX_ENTRY = re.compile(r"^- \*\*([^*]+?)\.?\*\*(?: \(\*\*(principle-[a-z-]+)\*\*\))?", re.MULTILINE)
+BSTACK = ROOT / "plugins/bstack"
 
 
 def frontmatter(path):
@@ -177,6 +179,15 @@ class ContentTest(unittest.TestCase):
                 skills = {s.parent.name for s in (plugin / "skills").glob("*/SKILL.md")}
                 listed = README_SKILL_ROW.findall((plugin / "README.md").read_text())
                 self.assertEqual(sorted(listed), sorted(s for s in skills if not s.startswith("principle-")))
+
+    def test_mode_indexes_every_principle(self):
+        index = (BSTACK / "skills/mode/SKILL.md").read_text().split("\n## Principles\n", 1)[1].split("\n## ", 1)[0]
+        indexed = [
+            name or "principle-" + re.sub(r"[^a-z0-9 -]", "", title.lower()).replace(" ", "-")
+            for title, name in PRINCIPLE_INDEX_ENTRY.findall(index)
+        ]
+        principles = [p.parent.name for p in (BSTACK / "skills").glob("principle-*/SKILL.md")]
+        self.assertEqual(sorted(indexed), sorted(principles), "each principle has one entry in mode's index, and each entry names a skill")
 
     def test_no_left_out_skill_is_referenced(self):
         names = "|".join(re.escape(n) for n in LEFT_OUT_SKILLS)

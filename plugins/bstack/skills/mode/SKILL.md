@@ -44,6 +44,7 @@ Read the leaf skill in full for any principle you apply. Each entry names when i
 - **Redesign from First Principles.** Integrating a new requirement into an existing design. Redesign as if it had been foundational from day one.
 - **Subtract Before You Add.** Sequencing an addition, refactor, or rewrite. Remove dead weight first, then build on the simpler base.
 - **Minimize Reader Load.** Reviewing or shaping code that's hard to trace. Count layers and hidden state, collapse one-caller wrappers, shrink mutable scope.
+- **Keep the Codebase Agent-Friendly.** A change adds, moves or removes a module, a name, a pattern, a rule, a check or a doc that later work will find, copy or run. Agent-friendly means each kind of change has one obvious way to be made, and a change made the wrong way fails to build or fails a check. Give what you add one home, one way and one name, add no option the task does not need, and enforce a rule in structure or types before a lint, a test or prose.
 - **Outcome-Oriented Execution.** Planned rewrites and migrations with explicit phase boundaries. Converge on the target architecture, don't preserve throwaway compatibility states.
 - **Exhaust the Design Space.** A novel interaction or architectural decision with no precedent. Build 2-3 competing prototypes and compare before committing.
 

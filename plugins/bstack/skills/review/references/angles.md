@@ -53,6 +53,17 @@ Use on any risk-surface change, with the strongest available reviewer.
 - Proportion: complexity added to a core component must pay for itself. Unrelated changes are split out or labelled.
 - Comments and tests get their own passes. Do not review them here.
 
+## Agent-friendliness
+
+Use when the change adds, moves, renames or removes something later work will find, copy or run: a module, an exported name, a pattern, a rule, a check, or an instruction file. A codebase is agent-friendly when each kind of change has one obvious way to be made, and a change made the wrong way fails to build or fails a check. Look for where this change leaves a choice open or a rule soft. Whoever changes this code next, agent or person, arrives cold with only the repository. So did you, which makes your own first moves the evidence. Each run here is a move a newcomer would make, and a naming or structure finding counts when that run shows the miss.
+
+- Findability: search for what the change adds or moves in the words the intent and the product use, not in identifiers you learned from the diff. It is a finding when those words do not lead to the code, by search or by following references from what they do hit. A miss on a synonym is not one. Report the commands, what they returned, and the name that would have hit. An identifier the change assembles from pieces is a finding too, when a search for the whole name misses where it is defined or used.
+- One way: search for how the area already does what the change does. A second way to do the same job, with the first left in place and nothing that requires both, is a finding. Show both sites.
+- Open choices: for each option, flag, fallback or special case the change adds, search its callers and the intent. One that no caller uses and the intent does not ask for is a finding.
+- Rules without a check: when the change adds a rule that later work must keep and a check could decide, such as two lists that must match, and only prose, a comment, or review states it, break the rule from a repro file that leaves the scope's files as they are, and run the project's checks. A pass is a finding. When only an edit to the scope's code can break it, report the rule as unprobed, not as a finding.
+- Checks the change adds are under review themselves: run each in your worktree by its documented command, with no terminal input. An undeclared prerequisite, a wait for input, a different result on a second run, or a failure that does not say what to fix is a finding.
+- Stale text: search instruction files, READMEs, docs and examples for every name the change moved, renamed or removed. Text the change made false is a finding.
+
 ## Tests and evidence
 
 - Removing tests for security mechanisms, async races, or stale-state guards is a finding.
