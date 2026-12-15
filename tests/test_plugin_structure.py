@@ -8,7 +8,7 @@ ROOT = Path(__file__).resolve().parents[1]
 LEFT_OUT_SKILLS = [
     "arena", "swarm", "figure-it-out", "statechart", "why", "recall", "ketchup",
     "ketchup-video", "in-your-own-words", "bro", "unslop", "technical-writing",
-    "sharpen", "reflect", "correct", "show-me-your-work", "tdd",
+    "sharpen", "reflect", "show-me-your-work", "tdd",
     "benchmark-checklist", "blast-radius", "automate-me", "make-bot-ui",
     "poteto-help", "poteto-mode", "interrogate", "no-comments", "setup-pstack",
     "create-verification-skill", "maintain-verification-skill",

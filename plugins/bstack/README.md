@@ -4,7 +4,7 @@ Bruce's engineering workflow for Codex and Claude Code. It is [pstack](https://g
 
 bstack trusts what the code proves over what a reviewer believes. Names, types, structure, tests and formal checks carry that trust. Review and judgment cover only what no check can settle.
 
-bstack keeps the codebase agent-friendly. That means each kind of change has one obvious way to be made, and a change made the wrong way fails to build or fails a check. The code is rigid and leaves few judgment calls, so any agent or new teammate puts the same change in the same place and builds it the same way. The idea is Lauren Tan's: [hard constraints in the code](https://x.com/poteto/status/2078527882499150286) guide agents better than rules in a prompt. Every task is built to that standard, and review probes for it.
+bstack keeps the codebase agent-friendly. That means each kind of change has one obvious way to be made, and a change made the wrong way fails to build or fails a check. The code is rigid and leaves few judgment calls, so any agent or new teammate puts the same change in the same place and builds it the same way. The idea is Lauren Tan's: [hard constraints in the code](https://x.com/poteto/status/2078527882499150286) guide agents better than rules in a prompt. Every task is built to that standard, review probes for it, and `correct` fixes a repository where agents keep making the same mistakes.
 
 ## Skills
 
@@ -19,6 +19,7 @@ Invoke a skill by name: `$bstack:<name>` in Codex, `/bstack:<name>` in Claude Co
 | `pr` | A PR title and a description in fixed, headed sections that a reviewer can read in a minute, with screenshots or a diagram where they beat prose. Picked automatically. The project's instructions, PR template and CI set the format. |
 | `formal-verification` | Proving one promise where tests rarely reach the case that breaks it, such as event order, retries or a state machine. It leaves a project skill that rechecks the promise. Run again, it brings that check back in line after the code moves. |
 | `journey-verification` | A scripted way to launch the app, drive it as a user would and keep the evidence, with a map of its features. Run again, it rechecks every feature from source and live. |
+| `correct` | Removing the mistakes agents keep repeating in a repository. It fixes each at the strongest level that works, from architecture down to docs, and proves the fix on a past mistake. |
 | `architect` | Types, signatures and module shape before code |
 | `how` | How a subsystem works, and where code should live |
 | `teach` | An explanation at your pace, with a small diagram when a picture is faster |

@@ -94,6 +94,7 @@ End with a short report.
 - Warnings, with a suggested split for any file over its limit.
 - Notes or claims not recorded, each with the reason.
 - Suggested changes to `AGENTS.md`, skills or code, for Bruce to decide. You made none.
+- Each lesson that has no check and now rests on two separate incidents. Suggest `$bstack:correct` to enforce it.
 - On a failure, the reason and the failing line you wrote.
 
 ## Scheduling
