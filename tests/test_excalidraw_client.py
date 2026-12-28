@@ -34,7 +34,6 @@ class FakeDraw(ThreadingHTTPServer):
         super().__init__(("127.0.0.1", 0), Handler)
         self.url = "http://127.0.0.1:%d" % self.server_port
         self.boards, self.checkpoints, self.requests = {}, {}, []
-        self.partial = False
         self.canned = {}
 
     def create(self, body):
@@ -69,12 +68,10 @@ class FakeDraw(ThreadingHTTPServer):
         if parts == ["boards"]:
             if method == "POST":
                 return self.create(body)
-            if self.partial:
-                return 405, {"error": "Method not allowed"}
             query = {key: values[0] for key, values in parse_qs(url.query).items()}
             found = [{key: value for key, value in board.items() if key != "scene"}
                      for board in self.boards.values()
-                     if not board.get("trashed")
+                     if not board.get("trashed_at")
                      and query.get("project", board["project"]) == board["project"]
                      and query.get("state", board["state"]) == board["state"]
                      and query.get("q", "") in board["title"]]
@@ -85,27 +82,27 @@ class FakeDraw(ThreadingHTTPServer):
         if method == "GET" and not action:
             return 200, board
         if method == "PUT" and action == ["scene"]:
+            if board.get("trashed_at"):
+                return 409, {"error": "Restore the board from Trash first", "current_revision": board["revision"]}
             if not valid_scene(body["scene"]):
                 return 400, {"error": "Invalid scene"}
             if body["base_revision"] != board["revision"]:
-                return 409, {"error": "Revision conflict", "current_revision": board["revision"]}
+                return 409, {"current_revision": board["revision"]}
             if body["scene"] == board["scene"]:
                 return 200, {"revision": board["revision"], "unchanged": True}
             return self.write(board, body["scene"], body.get("summary", ""))
-        if self.partial:
-            return 404, {"error": "Not found"}
         if method == "PATCH" and not action:
-            board.update(body)
+            board.update(body, revision=board["revision"] + 1)
             return 200, {key: value for key, value in board.items() if key != "scene"}
         if method == "DELETE" and not action:
-            board["trashed"] = True
-            return 200, {"trashed": True}
+            board.update(trashed_at=NOW, revision=board["revision"] + 1)
+            return 200, {key: value for key, value in board.items() if key != "scene"}
         if method == "GET" and action == ["revisions"]:
             return 200, {"revisions": self.checkpoints[board["id"]]}
         if method == "POST" and action == ["restore"]:
             return self.write(board, board["scene"], "restored %d" % body["revision"])
         if method == "GET" and action == ["selection"]:
-            return 200, {"element_ids": ["api"], "reported_at": NOW}
+            return 200, {"ids": ["api"], "updated_at": NOW}
         return 404, {"error": "Not found"}
 
 
@@ -264,23 +261,26 @@ class DrawClientTest(unittest.TestCase):
                          {"title": "Sign in", "project": "web", "state": "saved", "favourite": True})
         self.draw("set", ident, "--no-favourite")
         self.assertEqual(json.loads(self.site.requests[-1][3]), {"favourite": False})
-        self.assertEqual(self.draw("selection", ident)["element_ids"], ["api"])
+        self.assertEqual(self.draw("selection", ident)["ids"], ["api"])
         self.assertEqual([entry["revision"] for entry in self.draw("revisions", ident)["revisions"]], [1])
-        self.assertEqual(self.draw("restore", ident, 1), {"board": ident, "revision": 2})
+        self.assertEqual(self.draw("restore", ident, 1), {"board": ident, "revision": 4})
         self.assertEqual(json.loads(self.site.requests[-1][3]), {"revision": 1})
-        self.assertEqual(self.draw("trash", ident), {"board": ident, "trashed": True})
+        self.assertEqual(self.draw("trash", ident)["trashed_at"], NOW)
         self.assertEqual(len(self.draw("list")["boards"]), 2)
 
-    def test_a_site_without_the_later_endpoints_says_which_command_is_missing(self):
-        ident, path = self.new_board()
-        self.site.partial = True
-        for command, *args in (["list"], ["set", ident, "--title", "x"], ["trash", ident],
-                               ["selection", ident], ["revisions", ident], ["restore", ident, 1]):
+    def test_a_missing_board_is_reported_as_missing(self):
+        for command, *args in (["pull"], ["set", "--title", "x"], ["trash"], ["selection"], ["revisions"]):
             with self.subTest(command=command):
-                error = self.draw(command, *args, code=4)
-                self.assertIn("this Draw Site does not support %s yet" % command, error)
-        self.draw("push", path)
-        self.assertIn("Board not found", self.draw("pull", "no-such-board", code=4))
+                error = self.draw(command, "no-such-board", *args, code=4)
+                self.assertIn("Board not found", error)
+                self.assertNotIn("support", error)
+
+    def test_a_push_to_a_trashed_board_does_not_ask_for_another_pull(self):
+        ident, path = self.new_board()
+        self.draw("trash", ident)
+        error = self.draw("push", path, code=4)
+        self.assertIn("Restore the board from Trash first", error)
+        self.assertNotIn("pull again", error)
 
     def test_not_set_up(self):
         url, token = "base URL", "the token"

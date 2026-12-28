@@ -30,10 +30,10 @@ Two scripts in this skill's `scripts/` folder do the work. Run them with `python
 - Change only what was asked. Leave the user's own elements, positions and styling alone.
 - A free text that `describe` shows `on` a shape is the user's hand-placed caption. It does not follow its shape, so move or delete it in the same list.
 - Start a new board for each new topic. Reuse a board only when the user asks to continue it or gives its URL. `--project` is the folder it belongs to: the product or repository under discussion, or `scratch`.
-- Boards start as drafts. Run `draw.py set <board> --state saved` when the user wants to keep one. Confirm that the command succeeds before saying it is saved.
-- When the user says "this" or "these", ask the site what they have selected: `draw.py selection <board>`.
+- Boards start as drafts, which expire 30 days after their last change. Run `draw.py set <board> --state saved` when the user wants to keep one. Confirm that the command succeeds before saying it is saved.
+- When the user says "this" or "these", ask the site what they have selected: `draw.py selection <board>`. If `ids` is empty, ask the user which elements they mean.
 - Exit 3 means Draw is not set up on this machine. Say so and stop. Never read, print or look for the token yourself.
-- A command the site cannot serve yet says so and exits 4. Tell the user which part is unavailable.
+- Exit 4 means the site refused the request or could not be reached. Tell the user what it said.
 
 ## Drawing so it reads
 

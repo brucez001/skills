@@ -19,9 +19,6 @@ USAGE, NOT_SET_UP, FAILED, CONFLICT = 2, 3, 4, 5
 CONFIG = "~/.config/draw/config.json"
 BOARD = re.compile(r"(?:https?://[^\s?#]+/b/)?([A-Za-z0-9_-]+)/?")
 STATES = ("draft", "saved")
-# The deployed Site has no route for these yet (404 or 405). A missing board is also a 404, so a command
-# leaves this set once the Site serves it.
-NOT_YET_SERVED = {"list", "set", "trash", "selection", "revisions", "restore"}
 
 
 class Failure(Exception):
@@ -68,8 +65,7 @@ def is_loopback(host):
 
 
 class Site:
-    def __init__(self, command):
-        self.command = command
+    def __init__(self):
         self.base_url, self.base_url_from = find_base_url()
         self.token, self.token_from = find_token()
         missing = []
@@ -118,13 +114,12 @@ class Site:
 
     def failure_for(self, status, reply):
         answer = "HTTP %d: %s" % (status, reply["error"]) if reply.get("error") else "HTTP %d" % status
-        if status == 409 and "current_revision" in reply:
+        # A 409 that gives an error, such as a trashed board, is not cured by pulling again.
+        if status == 409 and "current_revision" in reply and not reply.get("error"):
             return Failure(CONFLICT, "the board moved to revision %s, so nothing was written; "
                                      "pull again and reapply your edit (%s)" % (reply["current_revision"], answer))
         if 300 <= status < 400 or status in (401, 403):
             return Failure(FAILED, "the Site did not accept the token (%s)" % answer)
-        if status in (404, 405) and self.command in NOT_YET_SERVED:
-            return Failure(FAILED, "this Draw Site does not support %s yet (%s)" % (self.command, answer))
         if 200 <= status < 300:
             return Failure(FAILED, "the Site's reply was not a JSON object (%s)" % answer)
         return Failure(FAILED, "the request failed (%s)" % answer)
@@ -301,7 +296,7 @@ def main(argv=None):
 
     try:
         args = build_parser().parse_args(argv)
-        site = Site(args.command)
+        site = Site()
         say(sys.stdout, json.dumps(args.run(site, args)))
         return 0
     except Failure as failure:
