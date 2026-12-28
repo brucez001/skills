@@ -5,7 +5,7 @@ Bruce's standalone skills and plugins for Codex and Claude Code.
 | Name | Type | Use |
 | --- | --- | --- |
 | [ask-claude](skills/ask-claude/SKILL.md) | Standalone skill | Check the local Claude Code connection and delegate work in a terminal or headless session |
-| [excalidraw](skills/excalidraw/SKILL.md) | Standalone skill | Draw, read and change Excalidraw boards on a private Draw site as data, with no mouse |
+| [excalidraw](skills/excalidraw/SKILL.md) | Standalone skill | Draw, edit and preview Excalidraw diagrams as data, with no mouse |
 | [bstack](plugins/bstack/README.md) | Plugin | Engineering workflow with playbooks, principle skills, review skills and project memory, inspired by [pstack](https://github.com/cursor/plugins/tree/main/pstack) |
 
 ## Install a skill

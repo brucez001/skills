@@ -9,9 +9,11 @@
 apply runs the whole list or nothing, creates the file if needed, and prints the
 check warnings. ops.json is a list:
 
-  [{"op": "box", "id": "app", "label": "Mobile app", "x": 0, "y": 0, "tone": "blue"},
-   {"op": "box", "id": "api", "label": "API gateway", "right_of": "app"},
-   {"op": "arrow", "from": "app", "to": "api", "label": "HTTPS"}]
+  [{"op": "text", "text": "Sign in", "x": 0, "y": -90, "fontSize": 28},
+   {"op": "box", "id": "app", "label": "Mobile app", "x": 0, "y": 0, "tone": "blue"},
+   {"op": "box", "id": "api", "label": "API gateway", "right_of": "app", "gap": 140},
+   {"op": "arrow", "from": "app", "to": "api", "label": "HTTPS"},
+   {"op": "arrow", "from": "api", "to": "app", "waypoints": [[380, 120], [80, 120]]}]
 
 Operations ([ ] is optional):
 
@@ -34,7 +36,8 @@ size:      160x70 unless given; a shape grows to fit its label
 shape:     rectangle (default), ellipse, diamond
 tone:      plain gray blue green orange red purple cyan yellow
 code:      true for a monospace label
-waypoints: [[x, y], ...] the arrow passes through
+elbow:     true for a square route between facing sides; not with waypoints
+waypoints: [[x, y], ...] the arrow passes through, in canvas coordinates like x and y
 
 Labels and bound arrows follow their shape. A free text that describe shows "on" a shape does not:
 move or delete it too. find, get and bbox see the list as far as it has run; arrows follow at the end.
