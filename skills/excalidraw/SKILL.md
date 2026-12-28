@@ -18,7 +18,7 @@ Two scripts in this skill's `scripts/` folder do the work. Run them with `python
    - A new board: `draw.py new --title "<title>" --project <project>`
    - An existing one, by id or URL: `draw.py pull <board>`
 2. Give the user the URL straight away. In the Codex app, open it in the side panel with `open_in_codex`.
-3. Read the board with `scene.py describe <path>`. It lists every element's id, label, position and size.
+3. Read the board with `scene.py describe <path>`. Captions appear alongside their owners. Arrows show their endpoints.
 4. Write a JSON list of operations next to the working file and run `scene.py apply <path> <ops.json>`. The whole list applies or none of it does. Fix every warning it prints.
 5. Run `scene.py render <path>` and view the PNG. Look for clipped labels, overlaps, arrows that cross each other or run through a box, and uneven spacing. Fix and render again until it reads well.
 6. Publish with `draw.py push <path> --summary "<what changed>"`.
@@ -26,11 +26,11 @@ Two scripts in this skill's `scripts/` folder do the work. Run them with `python
 ## Rules that protect the user's work
 
 - Pull immediately before every edit. The user may have changed the board since you last saw it.
-- When `push` exits 5, the board moved while you worked and nothing was written. Pull again, apply the same operations to the fresh file, and push. Never resolve it another way.
+- When `push` exits 5, pull again and compare the new file with your working copy. Reapply only compatible edits to the new file, check and render again, then push. Ask before overwriting a conflicting hand edit.
 - Change only what was asked. Leave the user's own elements, positions and styling alone.
 - A free text that `describe` shows `on` a shape is the user's hand-placed caption. It does not follow its shape, so move or delete it in the same list.
 - Start a new board for each new topic. Reuse a board only when the user asks to continue it or gives its URL. `--project` is the folder it belongs to: the product or repository under discussion, or `scratch`.
-- A board is a draft that expires after 30 days without a write. Run `draw.py set <board> --state saved` when the user wants to keep it.
+- Boards start as drafts. Run `draw.py set <board> --state saved` when the user wants to keep one. Confirm that the command succeeds before saying it is saved.
 - When the user says "this" or "these", ask the site what they have selected: `draw.py selection <board>`.
 - Exit 3 means Draw is not set up on this machine. Say so and stop. Never read, print or look for the token yourself.
 - A command the site cannot serve yet says so and exits 4. Tell the user which part is unavailable.

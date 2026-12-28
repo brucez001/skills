@@ -186,7 +186,7 @@ def pull_board(site, board, out=None):
     board = board_id(board)
     found = site.call("GET", "/boards/" + board)
     origin = {"board": board, **{key: found[key] for key in ("revision", "url", "title", "project")}}
-    path = Path(out or Path(tempfile.gettempdir(), "draw", board + ".excalidraw")).resolve()
+    path = Path(out).resolve() if out else Path(tempfile.mkdtemp(prefix="draw-")) / (board + ".excalidraw")
     write_document(path, {**found["scene"], "draw": origin})
     live = sum(not element.get("isDeleted") for element in found["scene"]["elements"])
     return {"path": str(path), "board": board, "revision": found["revision"], "url": found["url"], "elements": live}

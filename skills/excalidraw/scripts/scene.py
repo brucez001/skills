@@ -268,10 +268,11 @@ def _crosses(shape, start, end):
     if min(half_width, half_height) <= 0:
         return False
     cx, cy = _centre(shape)
+    start, end = (_rotate(x - cx, y - cy, -shape.get("angle", 0)) for x, y in (start, end))
 
     def depth(t):
         x, y = (a + (b - a) * t for a, b in zip(start, end))
-        return norm((x - cx) / half_width, (y - cy) / half_height)
+        return norm(x / half_width, y / half_height)
 
     low, high = 0.0, 1.0
     for _ in range(40):  # a norm is convex along a segment, so ternary search finds the deepest point
@@ -358,8 +359,10 @@ def _route(arrow, ends, moved, elbow):
 
 def _keeps_elbow(arrow):
     """A square route stays square until someone bends it off the axes."""
+    if arrow.get("elbowed"):
+        raise SceneError(f'arrow "{arrow["id"]}" has native elbow bindings; move its shapes in the editor')
     marked = (arrow.get("customData") or {}).get("elbow")
-    return arrow.get("elbowed") or bool(marked and _is_elbow(_points(arrow)))
+    return bool(marked and _is_elbow(_points(arrow)))
 
 
 def _seat(label, container):
@@ -392,10 +395,12 @@ def _labels(elements):
     """The text element that labels each owner: bound to it, or grouped with a zone."""
     texts = [element for element in _live(elements) if element["type"] == "text"]
     labels = {text["containerId"]: text for text in texts if text.get("containerId")}
-    loose = {text["groupIds"][0]: text for text in texts if text.get("groupIds") and not text.get("containerId")}
+    loose = {text["id"]: text for text in texts if text.get("groupIds") and not text.get("containerId")}
     for element in _live(elements):
-        if _is_zone(element) and element.get("groupIds") and element["groupIds"][0] in loose:
-            labels[element["id"]] = loose[element["groupIds"][0]]
+        if _is_zone(element) and element.get("groupIds"):
+            caption = loose.get(element["customData"].get("captionId"))
+            if caption and caption["groupIds"][0] == element["groupIds"][0]:
+                labels[element["id"]] = caption
     return labels
 
 
@@ -527,6 +532,7 @@ def _caption(draft, zone, label, code):
         label, LABEL_SIZES["zone"], code, strokeColor=zone["strokeColor"], textAlign="left", verticalAlign="top",
         groupIds=zone["groupIds"][:1], x=zone["x"] + ZONE_PADDING / 2, y=zone["y"] + ZONE_PADDING / 2,
     )
+    zone["customData"]["captionId"] = text["id"]
     _layout(text)
     return text
 
@@ -1007,7 +1013,7 @@ def check(doc):
 
 
 def describe(doc):
-    """The scene as short text, one line per shape, text and arrow."""
+    """One line per live element, with captions on their owners' lines."""
     live = _live(doc["elements"])
     if not live:
         return "empty scene"
@@ -1026,14 +1032,14 @@ def describe(doc):
         quoted = f' "{title}"' if title else ""
         if element["id"] in captions:
             continue
-        if element["type"] in SHAPES or element["type"] == "text":
+        if element["type"] != "arrow":
             line = (f"{kind} {element['id']}{quoted} at {element['x']:.0f},{element['y']:.0f} "
                     f"size {element['width']:.0f}x{element['height']:.0f}")
             if element["type"] == "text" and not element.get("containerId"):
                 under = [s["id"] for s in shapes if _contains(_bounds(s), _bounds(element))]
                 line += f" on {under[0]}" if under else ""
             lines.append(line)
-        elif element["type"] == "arrow":
+        else:
             points = _points(element)
             start, end = ((element.get(key) or {}).get("elementId") or f"({point[0]:.0f},{point[1]:.0f})"
                           for key, point in zip(BINDINGS, (points[0], points[-1])))
