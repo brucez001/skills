@@ -145,6 +145,14 @@ class DeletionTest(unittest.TestCase):
         same = build(box("c", 0, 300, "C"), arrow("ac", "a", "c"), {"op": "delete", "id": "c"}, doc=doc)
         self.assertEqual(same, doc)
 
+    def test_deleting_a_zone_spares_other_text_in_its_group(self):
+        doc = build(box("a", 0, 0), {"op": "zone", "id": "z", "around": ["a"], "label": "Zone"},
+                    {"op": "text", "id": "note", "text": "Keep", "x": 400, "y": 0})
+        caption = doc["elements"][1]
+        get(doc, "note")["groupIds"] = get(doc, "z")["groupIds"]
+        deleted = build({"op": "delete", "id": "z"}, doc=doc)
+        self.assertEqual(get(deleted, "note"), get(doc, "note"))
+        self.assertTrue(get(deleted, caption["id"])["isDeleted"])
 
     def test_a_later_read_in_the_same_list_does_not_see_what_a_delete_took(self):
         _, results = apply(two_boxes(), [{"op": "delete", "id": "b"}, {"op": "find", "label": "go"}])
@@ -282,6 +290,15 @@ class GeometryTest(unittest.TestCase):
         b = get(swapped, "b")
         self.assertGreater(ends(swapped, "ab")[1][0], b["x"] + b["width"])
 
+    def test_moving_a_native_elbow_endpoint_refuses_to_discard_manual_routing(self):
+        doc = two_boxes()
+        link = get(doc, "ab")
+        link["elbowed"] = True
+        link["startBinding"]["fixedPoint"] = [1, 0.5]
+        link["endBinding"]["fixedPoint"] = [0, 0.5]
+        with self.assertRaisesRegex(SceneError, "ab.*editor"):
+            build({"op": "move", "id": "b", "dy": 90}, doc=doc)
+
     def test_an_elbow_arrow_stays_square_after_a_move(self):
         doc = build(box("a", 0, 0), box("b", 400, 200), arrow("e", "a", "b", elbow=True))
         for moved in (doc, build({"op": "move", "id": "b", "dy": 90}, doc=doc)):
@@ -392,6 +409,14 @@ class CheckTest(unittest.TestCase):
         self.assertIn('mid "Mid"', warning)
         self.assertEqual(self.warnings(*row, arrow("ab", "a", "b", waypoints=[[380, -80]])), [])
 
+    def test_crossing_follows_the_rotated_outline(self):
+        doc = build(box("a", 0, 0), box("b", 600, 0), box("mid", 250, 70, width=200, height=20),
+                    arrow("ab", "a", "b"))
+        self.assertEqual(check(doc), [])
+        get(doc, "mid")["angle"] = math.pi / 2
+        [warning] = check(doc)
+        self.assertIn("runs through mid", warning)
+
     def test_a_zone_around_an_end_may_be_crossed(self):
         ops = [box("a", 0, 0), box("b", 600, 0), {"op": "zone", "around": ["b"]}, arrow("ab", "a", "b")]
         self.assertEqual(self.warnings(*ops), [])
@@ -469,7 +494,7 @@ class FileTest(unittest.TestCase):
         self.write_board(json.dumps(stranger))
         self.assertEqual(self.apply_file(box("new", 0, 0))[0], 0)
         self.assertEqual(get(json.loads(self.path.read_text()), "s"), stranger)
-        self.assertIn("1 hologram", self.run_cli("describe", self.path)[1])
+        self.assertIn("hologram s at", self.run_cli("describe", self.path)[1])
         self.assertEqual(self.run_cli("check", self.path)[0], 0)
 
     def test_apply_creates_the_file_and_reports_warnings(self):

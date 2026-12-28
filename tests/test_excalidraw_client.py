@@ -189,14 +189,16 @@ class DrawClientTest(unittest.TestCase):
         created = self.draw("new", "--title", "登录流程", "--project", "atlas", "--from", source)
         ident = created["board"]
         board = self.site.boards[ident]
-        path = self.root / "tmp/draw" / (ident + ".excalidraw")
-        self.assertEqual(created, {"path": str(path), "board": ident, "revision": 1,
+        path = Path(created.pop("path"))
+        self.assertTrue(path.is_relative_to(self.root / "tmp"))
+        self.assertEqual(created, {"board": ident, "revision": 1,
                                    "url": board["url"], "elements": 1})
         self.assertEqual((board["scene"]["appState"], board["scene"]["files"]), ({}, {}))
 
         self.site.edit_by_hand(ident, element("drawn-by-bruce"))
         pulled = self.draw("pull", ident)
         self.assertEqual((pulled["revision"], pulled["elements"]), (2, 2))
+        path = Path(pulled["path"])
         document = json.loads(path.read_text("utf-8"))
         self.assertEqual(document["draw"], {"board": ident, "revision": 2, "url": board["url"],
                                             "title": "登录流程", "project": "atlas"})
@@ -226,6 +228,8 @@ class DrawClientTest(unittest.TestCase):
         self.site.edit_by_hand(ident, element("drawn-by-bruce"))
         remote = copy.deepcopy(self.site.boards[ident])
 
+        self.draw("pull", ident)
+        self.assertEqual(path.read_bytes(), local)
         error = self.draw("push", path, code=5)
 
         self.assertIn("revision 2", error)
