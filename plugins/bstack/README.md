@@ -13,6 +13,12 @@ Invoke a skill by name: `$bstack:<name>` in Codex, `/bstack:<name>` in Claude Co
 | Skill | Use it for |
 | --- | --- |
 | `mode` | Any substantive task. It restates the goal, picks a playbook, delegates, verifies and reports. |
+| `design-principles` | Distil durable project decisions from requirements and test them against real trade-offs. |
+| `project-goals` | Set measurable outcomes and guardrails for the project and its subsystems. |
+| `empirical-research` | Compare alternatives, check the evidence and record a decision the results can support. |
+| `coverage-setup` | Draft a milestone register from project requirements, goals and verification procedures. |
+| `coverage-update` | Revise scope, preserve owner decisions and import bounded attempts. |
+| `coverage-review` | Explain scope, affected checks and readiness from existing records without running an audit. |
 | `review` | Adversarial review of a diff, branch, range, PR or design. Findings count only when a run proves them. |
 | `lean-comment` | Moving what comments say into names, structure, checks and commit messages, and cutting the rest |
 | `lean-test` | Cutting low-return tests, making valuable flaky ones deterministic, and adding a test only where a real regression could escape |
@@ -35,6 +41,22 @@ Invoke a skill by name: `$bstack:<name>` in Codex, `/bstack:<name>` in Claude Co
 1. Make sure the instructions name a model per role. Codex reads `AGENTS.md`, and Claude Code reads `CLAUDE.md`. The roles are implementation, read-heavy exploration, primary review, second-opinion review and architecture. A role with no model runs on the chat's model.
 2. Run `$bstack:setup-bstack`. It writes `.agents/bstack/project.md`, which points at what the project already owns: its checks as a verification map, review angles or a project review skill, delivery limits, where the PR format is set and where run records go.
 3. Run `$bstack:mem-setup`. It shows a plan, then creates `.agents/memory/` or imports an existing memory without renumbering.
+
+## Project decisions
+
+Run `$bstack:setup-bstack` to discover the project's own sources and draft missing principles and goals. For a one-off task the verification map can stand alone. Existing projects can add the records separately. Try these requests in order.
+
+- `$bstack:design-principles` Find the choices we keep making and show the trade-off behind each.
+- `$bstack:project-goals` Connect those choices to observable results and existing checks.
+- `$bstack:empirical-research` Compare the two proposed workflows on the same tasks and save the findings.
+
+`$bstack:mode` reads the relevant records before setting scope. It uses research when a comparison could change the decision and checks the original outcome after implementation. A read-only question stays in chat. Proposals stay advisory until accepted.
+
+Default [records](skills/project-goals/references/records.md) live beside `project.md` in the main checkout's `.agents/bstack/`. Use `principles.md` for durable choices, `goals.md` for success criteria and `research/index.md` for links to studies. The project can point to its own equivalents. Check default records from this plugin directory with `python3 skills/project-goals/scripts/check.py /path/to/project/.agents/bstack`.
+
+## Milestone coverage
+
+For a project with several milestones, use `$bstack:coverage-setup` after agreeing the goals. It drafts `.agents/bstack/register/register.json` and a generated view in the main checkout. Review scope with `$bstack:coverage-review`. A draft cannot produce a product score. With explicit owner approval, use `$bstack:coverage-update` to freeze that version. Then import individual verification receipts as work proceeds. Read the [register guide](skills/coverage-setup/references/register.md) for the shared Python runner, append-only history and evidence rules. Projects without a register keep their existing workflow.
 
 ## Memory
 

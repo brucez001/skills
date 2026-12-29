@@ -32,7 +32,7 @@ FOREIGN_ALLOWED = {"NOTICE", "LICENSE", "README.md", "docs/harness/claude-code.m
 HOST_SKILLS = {"skill-creator"}
 # Skills that serve every project take each project's conventions from its own files,
 # and describe the style on its own terms rather than as one person's.
-PROJECT_NEUTRAL_SKILLS = {"pr"}
+PROJECT_NEUTRAL_SKILLS = {"coverage-setup", "coverage-review", "coverage-update", "pr", "design-principles", "project-goals", "empirical-research"}
 PROJECT_WORDS = re.compile(r"bruce|cantor|coinjar|\[(?:WEB|MOBILE|MISC)\]", re.I)
 PR_SKILL = ROOT / "plugins/bstack/skills/pr"
 PR_SECTIONS = [

@@ -1,0 +1,3 @@
+interface:
+  display_name: "bstack:design-principles"
+  short_description: "Define project rules for real trade-offs"

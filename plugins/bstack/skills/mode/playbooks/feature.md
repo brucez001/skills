@@ -3,7 +3,7 @@
 **You own the design. Plan, review, verify.** Delegate implementation. Stay in the lead.
 
 1. Trace the affected subsystem. Note where the area puts this kind of code, what it calls the concepts you will touch, and its nearest example of what you are adding.
-2. `architect` for the shape. When a fork can be settled by running something, build a throwaway in a scratch folder, observe, decide, and discard it.
+2. Use the Project decisions step in mode to settle uncertain product choices against the relevant goal before choosing the shape. `architect` for the shape. When a fork can be settled by running something, build a throwaway in a scratch folder, observe, decide, and discard it.
 3. Write the throughput checkpoint as four todo items. A dimension that genuinely does not apply (single file, no fan-out) keeps its item with `n/a: <reason>` rather than being dropped:
    - **Blocking first steps.** Gates run before fan-out.
    - **Independent workstreams.** Disjoint files, services, or layers parallelize. Shared writes serialize.

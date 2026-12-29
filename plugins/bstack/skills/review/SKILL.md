@@ -22,6 +22,10 @@ Open the todo list with one entry per step (Hand over, Pin the scope, State the 
 
 Read the project file when it exists. It is `.agents/bstack/project.md` in the main checkout. From a worktree, the main checkout is the parent of `git rev-parse --path-format=absolute --git-common-dir`. If its Review section names a project review skill (Cantor: `cantor-review`) and the scope is a diff, a commit range or a PR, invoke that skill with the user's request and stop here. A design or plan stays here. If the Review section lists review angles instead, use them in step 4. If the file or the section is missing, use the [default angles](references/angles.md).
 
+For product changes, read the applicable established principles and goals beside the project file or in its Read first links. Carry their IDs and acceptance cases into the review brief. Challenge improvements that trade correctness for speed or change the baseline. Report untested claims as gaps. A proposed target alone cannot block a change.
+
+When a register exists beside the project file, use [coverage-review](../coverage-review/SKILL.md) to include affected commitments, evidence gaps and safeguards in the brief. Keep the register read-only and label proposed scope clearly.
+
 ## 2. Pin the scope
 
 Use plain git. The scope is what the user names: files, a commit, a range, a PR, or a design or plan. Otherwise it is the branch diff from its merge base with the base branch (default `main`, or the target branch the project file's Delivery section names) through the working tree.

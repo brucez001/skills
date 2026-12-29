@@ -1,0 +1,3 @@
+interface:
+  display_name: "bstack:coverage-update"
+  short_description: "Record scope decisions and verification attempts"

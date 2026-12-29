@@ -35,4 +35,4 @@ bstack skills use Codex names. In Claude Code, read this file once per session, 
 | `$CODEX_HOME`, `.codex-plugin/plugin.json` | `~/.claude/`, `.claude-plugin/plugin.json` |
 | `AGENTS.md` | `CLAUDE.md`, or `AGENTS.md` when no `CLAUDE.md` exists |
 
-Project files are the same in both hosts: `.agents/bstack/project.md` and `.agents/memory/`.
+Both hosts share `.agents/bstack/` (project file, principles, goals, research and optional milestone register) and `.agents/memory/` in the main checkout.

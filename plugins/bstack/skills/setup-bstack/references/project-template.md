@@ -1,6 +1,6 @@
 # Project file template
 
-`setup-bstack` writes this file to `.agents/bstack/project.md`. Other bstack skills read it by these exact headings. Every section is optional, so write only the ones the repository gives you something for. The title is always there.
+`setup-bstack` writes this file to `.agents/bstack/project.md`. Use these headings for new files. Preserve an existing Verification table when adding project decisions. Every section is optional, so write only the ones the repository gives you something for. The title is always there.
 
 ```markdown
 # <Project> for bstack
@@ -8,6 +8,7 @@
 ## Read first
 - `AGENTS.md`
 - `docs/<instruction file the project owns>.md`
+- `.agents/bstack/principles.md` for project trade-offs and `.agents/bstack/goals.md` for acceptance, or the project's equivalents when present
 
 ## Verification map
 | Check | Command | Proof kind | Required when |
@@ -25,7 +26,7 @@ Limits such as "never merge", the target branch, who lands PRs.
 Where the PR format is set: the template, the instructions that set the title, a CI title check. Add what no file says yet, such as when each title prefix applies.
 
 ## Records
-Where long-task run records and handoffs go.
+Where long-task run records and handoffs go. Include the research index and available comparison tools when present.
 ```
 
 ## What each section holds

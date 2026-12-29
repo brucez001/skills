@@ -1,0 +1,3 @@
+interface:
+  display_name: "bstack:coverage-setup"
+  short_description: "Map project milestones to scope and evidence"

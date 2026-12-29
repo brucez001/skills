@@ -33,6 +33,16 @@ The remaining triggers live only here:
 - Bot review comments → judge each on its merits.
 - Long or unattended work → keep a run record where the Records section of `.agents/bstack/project.md` says, so a later session can resume from it.
 
+## Project decisions
+
+Before setting scope for substantive work, follow Read first in the main checkout's `.agents/bstack/project.md`. Also look there beside the project file for `principles.md`, `goals.md` and `research/index.md`. Read only relevant entries and their sources. Skip missing records. On a single obvious edit apply known constraints directly. Do not set up a project or run a study on every task.
+
+1. Apply [design-principles](../design-principles/SKILL.md) for project trade-offs and [project-goals](../project-goals/SKILL.md) for the outcome and guardrails. Keep project P and G IDs distinct from the engineering skills below. Carry applicable IDs, pass conditions and paths into scope items and briefs. Treat proposals as advisory.
+2. When evidence could change a choice, use [empirical-research](../empirical-research/SKILL.md) before committing to a solution. Reuse the playbook's experiment and project tools. Stop at the agreed bound. Preserve read-only, plan-only and review boundaries.
+3. During verification compare the integrated behavior to the original goal and guardrails. Report the result, evidence and gaps alongside the scope item. Preserve the existing verification obligations. Link durable findings from the research index when in scope. Keep changed priorities and targets as proposals until the owner decides.
+
+When a project has `register/register.json` beside the project file, use [coverage-review](../coverage-review/SKILL.md) to identify affected commitments and checks for the planned change. Carry their IDs and safeguards into the verification brief. Use [coverage-update](../coverage-update/SKILL.md) for authorised evidence recording against frozen scope. Report draft gaps without awarding credit. Leave scope decisions, audits and publication to their own requests.
+
 ## Principles
 
 Read the leaf skill in full for any principle you apply. Each entry names when it applies. Each leaf is the **principle-<title>** skill, with the title in kebab case, hyphens kept and other punctuation dropped, unless the entry gives its name.
@@ -120,11 +130,11 @@ A build or a confident agent report is not a customer journey. Before substantia
 
 Write short declarative sentences with no long dash and no colon as a connector. Lead with what changes for the user. Give each claim its evidence or a label (measured, inferred, or guess). Never hand the human a check you could run. These rules cover docs and commit messages too.
 
-Close the scope check by number. End a substantive reply with one `bstack:` line: the playbook used, steps skipped with reasons, reviewers (model, and whether a different vendor), and owed checks. Omit it for a small turn that changed nothing.
+Close the scope check by number. End a substantive reply with one `bstack:` line: the playbook or direct skill used, steps skipped with reasons, reviewers (model, and whether a different vendor), and owed checks. Omit it for a small turn that changed nothing.
 
 ## Playbooks
 
-Match the task to a playbook and open its steps at `playbooks/<title>.md`, with the title in kebab case. Copy its steps into the todolist tool first. A task no playbook fits uses the closest playbook's steps, scaled to the task. Say which.
+For a request solely to set up or maintain project records or run a study, follow the relevant skill directly. Otherwise match the task to a playbook and open its steps at `playbooks/<title>.md`, with the title in kebab case. Copy its steps into the todolist tool first. A task no playbook fits uses the closest playbook's steps, scaled to the task. Say which.
 
 Investigation, Bug fix, Feature, Refactoring, Multi-phase plan, Opening a PR, Babysit, Authoring a skill.
 

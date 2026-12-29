@@ -1,0 +1,3 @@
+interface:
+  display_name: "bstack:project-goals"
+  short_description: "Define and check measurable project outcomes"
